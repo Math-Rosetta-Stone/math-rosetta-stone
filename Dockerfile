@@ -10,12 +10,13 @@ WORKDIR /app
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
-COPY server server
-COPY shared shared
-COPY scripts scripts
-COPY data data
-COPY public/terms public/terms
-COPY --from=build /app/dist dist
+# Owned by the runtime user, so a checkout with private file permissions still works.
+COPY --chown=node:node server server
+COPY --chown=node:node shared shared
+COPY --chown=node:node scripts scripts
+COPY --chown=node:node data data
+COPY --chown=node:node public/terms public/terms
+COPY --chown=node:node --from=build /app/dist dist
 USER node
 EXPOSE 3000
 # The workbook in the image is the source of truth, so sync it before serving. Re-imports are no-ops.
