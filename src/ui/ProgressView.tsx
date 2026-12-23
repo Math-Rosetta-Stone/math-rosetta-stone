@@ -14,10 +14,12 @@ export function ProgressView({ progress, terms, onReview }: Props) {
   return (
     <section className="progress">
       <div className="stats">
-        <div className="stat">
-          <strong>{progress.level}</strong>
-          <span>current level</span>
-        </div>
+        {progress.user && (
+          <div className="stat">
+            <strong>{progress.level}</strong>
+            <span>current level</span>
+          </div>
+        )}
         <div className="stat">
           <strong>{progress.mastered.length}</strong>
           <span>terms mastered</span>

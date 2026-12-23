@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { guestRounds } from "../shared/types.ts";
+import { guestRounds, guestTermIds } from "../shared/guest.ts";
 
 // Each test gets a new browser context, so a new guest learner with empty progress.
 async function open(page: Page) {
@@ -132,6 +132,13 @@ test("mastering level 1 terms levels up and unlocks more terms", async ({ page }
   const terms: { id: number; level: number; word: string; image: string | null }[] = await (
     await page.request.get("/api/terms")
   ).json();
+  await expect(page.locator(".level")).toHaveCount(0); // Levels start with an account.
+  await page.request.post("/api/signup", {
+    data: {
+      username: "e2e_" + Math.random().toString(36).slice(2, 10),
+      password: "a long password",
+    },
+  });
   const level1 = terms.filter((t) => t.level === 1);
   const needed = Math.ceil(level1.length * 0.6);
   // Master all level 1 terms without pictures and some with, leaving the rest to play.
@@ -201,7 +208,9 @@ test("guests are asked to sign up after their free rounds and can then keep play
   page,
 }) => {
   const errors = await open(page);
-  await expect(page.getByText(`You have ${guestRounds} free rounds left.`)).toBeVisible();
+  await expect(
+    page.getByText(`You have ${guestRounds} free rounds left with 40 sample terms.`),
+  ).toBeVisible();
   for (let i = 0; i < guestRounds - 1; i++) {
     const saved = await page.request.post("/api/rounds", {
       data: { id: crypto.randomUUID(), game: "mcq", answers: [{ termId: 1, correct: false }] },
@@ -209,7 +218,7 @@ test("guests are asked to sign up after their free rounds and can then keep play
     expect(saved.ok()).toBe(true);
   }
   await page.reload();
-  await expect(page.getByText("You have 1 free round left.")).toBeVisible();
+  await expect(page.getByText("You have 1 free round left")).toBeVisible();
   await page.getByRole("radio", { name: "5 terms", exact: true }).click();
   await page.getByRole("button", { name: /Multiple choice/ }).click();
   for (let i = 0; i < 5; i++) {
@@ -232,10 +241,8 @@ test("guests are asked to sign up after their free rounds and can then keep play
 test("matching is graded only on submit and pairs can be changed", async ({ page }) => {
   // Simple definitions make the right answers known.
   await page.route("**/api/terms", async (route) => {
-    const all: { id: number; level: number; definition: string }[] = await (
-      await route.fetch()
-    ).json();
-    const five = all.filter((t) => t.level === 1).slice(0, 5);
+    const all: { id: number }[] = await (await route.fetch()).json();
+    const five = all.filter((t) => guestTermIds.has(t.id)).slice(0, 5);
     await route.fulfill({
       json: five.map((t, i) => ({ ...t, word: `Word ${i}`, definition: `Meaning ${i}` })),
     });
@@ -264,6 +271,23 @@ test("matching is graded only on submit and pairs can be changed", async ({ page
   await expect(page.locator(".matching .word.wrong")).toHaveCount(2);
   await page.getByRole("button", { name: "See results" }).click();
   await expect(page.getByText("3 / 5")).toBeVisible();
+  await expect(page.getByText("Saved to your progress.")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("guests play only the sample terms", async ({ page }) => {
+  const errors = await open(page);
+  const terms: { id: number; image: string | null }[] = await (
+    await page.request.get("/api/terms")
+  ).json();
+  const sample = new Set(terms.filter((t) => guestTermIds.has(t.id)).map((t) => t.image));
+  await page.getByRole("radio", { name: "15 terms" }).click();
+  await page.getByRole("button", { name: /Name the picture/ }).click();
+  for (let i = 0; i < 15; i++) {
+    expect(sample).toContain(await page.locator(".prompt img").getAttribute("src"));
+    await page.getByRole("button", { name: "Show answer" }).click();
+    await page.getByRole("button", { name: i < 14 ? "Next" : "See results" }).click();
+  }
   await expect(page.getByText("Saved to your progress.")).toBeVisible();
   expect(errors).toEqual([]);
 });

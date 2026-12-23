@@ -2,7 +2,8 @@ import compression from "compression";
 import express, { type ErrorRequestHandler } from "express";
 import type { Pool } from "pg";
 import { z } from "zod";
-import { gameIds, guestRounds } from "../shared/types.ts";
+import { guestRounds } from "../shared/guest.ts";
+import { gameIds } from "../shared/types.ts";
 import {
   adoptGuestRounds,
   createAccount,

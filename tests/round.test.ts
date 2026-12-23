@@ -1,3 +1,5 @@
+import { extract } from "../scripts/excel.ts";
+import { guestTermIds } from "../shared/guest.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { Term } from "../shared/types.ts";
@@ -104,4 +106,14 @@ test("typed answers allow typos and word families but not other terms", () => {
   assert.equal(grade("ellipsoid", "elipse", ["ellipse"]), "wrong");
   assert.equal(grade("ellipsoid", "ellipsiod", ["ellipse"]), "close");
   assert.equal(grade("origin", "origin", ["origin"]), "exact");
+});
+
+test("the guest sample exists in the workbook, is illustrated and covers every topic", async () => {
+  const { terms } = await extract();
+  const sample = terms.filter((term) => guestTermIds.has(term.id));
+  assert.equal(sample.length, guestTermIds.size);
+  assert(sample.every((term) => term.image && term.level <= 5));
+  for (const topic of new Set(terms.map((term) => term.topic))) {
+    assert.equal(sample.filter((term) => term.topic === topic).length, 4, topic);
+  }
 });

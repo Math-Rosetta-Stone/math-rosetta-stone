@@ -7,13 +7,14 @@ import { MathText } from "./MathText.tsx";
 interface Props {
   terms: Term[];
   topics: string[];
-  level: number;
+  unlocked: readonly Term[]; // playable now; the rest show a lock
 }
 
-export function Dictionary({ terms, topics, level }: Props) {
+export function Dictionary({ terms, topics, unlocked }: Props) {
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState("");
   const [language, setLanguage] = useState("French");
+  const playable = new Set(unlocked.map((t) => t.id));
   const search = normalize(useDeferredValue(query));
   const languages = [...new Set(terms.flatMap((t) => Object.keys(t.translations)))].sort();
   const shown = terms.filter(
@@ -70,8 +71,8 @@ export function Dictionary({ terms, topics, level }: Props) {
                   )}
                   <strong>{term.word}</strong>
                   <span className="tag">{term.topic}</span>
-                  <span className={term.level > level ? "tag locked" : "tag"}>
-                    {term.level > level && <Lock size={12} />} Level {term.level}
+                  <span className={playable.has(term.id) ? "tag" : "tag locked"}>
+                    {!playable.has(term.id) && <Lock size={12} />} Level {term.level}
                   </span>
                 </summary>
                 <div className="entry">

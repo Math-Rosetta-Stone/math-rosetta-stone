@@ -39,9 +39,6 @@ export interface GameStats {
   correct: number;
 }
 
-// Rounds a guest can save before they need an account.
-export const guestRounds = 10;
-
 export interface User {
   username: string;
 }

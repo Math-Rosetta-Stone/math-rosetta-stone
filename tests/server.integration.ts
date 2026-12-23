@@ -5,7 +5,7 @@ import test from "node:test";
 import { extract } from "../scripts/excel.ts";
 import { createApp } from "../server/api.ts";
 import { catalog, install } from "../server/db.ts";
-import { guestRounds } from "../shared/types.ts";
+import { guestRounds } from "../shared/guest.ts";
 import { temporaryDatabase } from "./database.ts";
 
 test("real PostgreSQL import, round transactions and learner isolation", async (t) => {

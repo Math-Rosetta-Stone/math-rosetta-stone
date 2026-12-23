@@ -1,5 +1,6 @@
 import { BookOpen, ChartColumn, House, LogIn, Sparkles, UserRound } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { guestTermIds } from "../shared/guest.ts";
 import { gameIds, type Answer, type Game, type Progress, type Term } from "../shared/types.ts";
 import { loadProgress, loadTerms, roundId, saveRound } from "./api.ts";
 import { games } from "./games/index.ts";
@@ -54,7 +55,12 @@ export function App() {
   const topics = useMemo(() => [...new Set(terms?.map((t) => t.topic))].sort(), [terms]);
   const missed = useMemo(() => progress?.review ?? [], [progress]);
   const level = progress?.level ?? 1;
-  const unlocked = useMemo(() => (terms ?? []).filter((t) => t.level <= level), [terms, level]);
+  // Guests play a fixed sample across topics. Levels start once they have an account.
+  const guest = progress !== null && !progress.user;
+  const unlocked = useMemo(
+    () => (terms ?? []).filter((t) => (guest ? guestTermIds.has(t.id) : t.level <= level)),
+    [terms, guest, level],
+  );
   const pool = useMemo(
     () =>
       topic === review
@@ -116,7 +122,7 @@ export function App() {
         <p className="big">
           {score} / {session.answers.length}
         </p>
-        {progress && session.saved && progress.level > session.levelBefore && (
+        {progress?.user && session.saved && progress.level > session.levelBefore && (
           <p className="level-up" role="status">
             <Sparkles size={20} /> Level up! You reached level {progress.level} and unlocked{" "}
             {terms.filter((t) => t.level > session.levelBefore && t.level <= progress.level).length}{" "}
@@ -156,7 +162,7 @@ export function App() {
       </section>
     );
   } else if (screen === "dictionary") {
-    body = <Dictionary terms={terms} topics={topics} level={level} />;
+    body = <Dictionary terms={terms} topics={topics} unlocked={unlocked} />;
   } else if (screen === "account") {
     body = (
       <Account
@@ -182,13 +188,13 @@ export function App() {
   } else {
     body = (
       <section className="home">
-        {progress && <LevelCard progress={progress} unlocked={unlocked.length} />}
+        {progress?.user && <LevelCard progress={progress} unlocked={unlocked.length} />}
         {guestLeft !== null && (
           <p className="guest-note">
             {guestLeft === 0
               ? "You have played all your free rounds. "
-              : `You have ${guestLeft} free ${guestLeft === 1 ? "round" : "rounds"} left. `}
-            <a href="#/account">Sign up</a> to keep playing and save your progress.
+              : `You have ${guestLeft} free ${guestLeft === 1 ? "round" : "rounds"} left with ${unlocked.length} sample terms. `}
+            <a href="#/account">Sign up</a> to play all {terms.length} terms, level by level.
           </p>
         )}
         <div className="settings">

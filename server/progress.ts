@@ -1,12 +1,7 @@
 import type { Pool } from "pg";
+import { guestRounds } from "../shared/guest.ts";
 import { levelState } from "../shared/levels.ts";
-import {
-  guestRounds,
-  type GameStats,
-  type Progress,
-  type Round,
-  type User,
-} from "../shared/types.ts";
+import { type GameStats, type Progress, type Round, type User } from "../shared/types.ts";
 import { transaction } from "./db.ts";
 
 export class GuestLimitError extends Error {}

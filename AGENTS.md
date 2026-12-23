@@ -25,7 +25,7 @@ The browser tests create `e2e_*` accounts, so do not point them at the real site
 | `src/games/`                                  | One component per game; `index.ts` registers them, `Play.tsx` runs a round       |
 | `src/round.ts`                                | Pure game logic: answer grading, options, blanks, hiding the term in definitions |
 | `src/ui/`, `src/styles/app.css`               | Other screens and all styles                                                     |
-| `shared/`                                     | Types and the level rule, used by both browser and server                        |
+| `shared/`                                     | Types, level rule and guest limits, used by both browser and server              |
 | `server/api.ts`                               | All HTTP routes and input validation                                             |
 | `server/auth.ts`, `progress.ts`, `db.ts`      | Accounts and sessions, saved rounds, database access                             |
 | `server/schema.sql`                           | Whole schema, reapplied on every start                                           |
