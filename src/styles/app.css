@@ -538,19 +538,6 @@ input {
   border-width: 2px;
   opacity: 0.9;
 }
-.matching .choice.mismatch {
-  border-color: var(--wrong);
-  animation: shake 0.35s;
-}
-@keyframes shake {
-  25% {
-    transform: translateX(-5px);
-  }
-  75% {
-    transform: translateX(5px);
-  }
-}
-
 .results {
   text-align: center;
   max-width: 560px;

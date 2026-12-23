@@ -56,17 +56,11 @@ test("matching and fill in the blank complete a round", async ({ page }) => {
   await page.getByRole("button", { name: /Matching/ }).click();
   const words = page.locator(".matching .column").first().locator(".choice");
   const definitions = page.locator(".matching .column").last().locator(".choice");
-  // Try definitions in order until each term matches.
-  for (let w = 0; w < 5; w++) {
-    await words.nth(w).click();
-    for (let d = 0; d < 5; d++) {
-      const option = definitions.nth(d);
-      if (await option.isDisabled()) continue;
-      await option.click();
-      if (await words.nth(w).isDisabled()) break;
-      await words.nth(w).click();
-    }
+  for (let i = 0; i < 5; i++) {
+    await words.nth(i).click();
+    await definitions.nth(i).click();
   }
+  await page.getByRole("button", { name: "Submit" }).click();
   await page.getByRole("button", { name: "See results" }).click();
   await expect(page.getByText("Saved to your progress.")).toBeVisible();
 
@@ -232,5 +226,44 @@ test("guests are asked to sign up after their free rounds and can then keep play
   await page.getByRole("button", { name: "Create account" }).click();
   await page.getByRole("button", { name: /Matching/ }).click();
   await expect(page.locator(".matching")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("matching is graded only on submit and pairs can be changed", async ({ page }) => {
+  // Simple definitions make the right answers known.
+  await page.route("**/api/terms", async (route) => {
+    const all: { id: number; level: number; definition: string }[] = await (
+      await route.fetch()
+    ).json();
+    const five = all.filter((t) => t.level === 1).slice(0, 5);
+    await route.fulfill({
+      json: five.map((t, i) => ({ ...t, word: `Word ${i}`, definition: `Meaning ${i}` })),
+    });
+  });
+  const errors = await open(page);
+  await page.getByRole("radio", { name: "5 terms", exact: true }).click();
+  await page.getByRole("button", { name: /Matching/ }).click();
+  const pair = async (word: number, meaning: number) => {
+    await page.getByRole("button", { name: `Word ${word}` }).click();
+    await page.getByRole("button", { name: `Meaning ${meaning}` }).click();
+  };
+  const submit = page.getByRole("button", { name: "Submit" });
+  await pair(0, 1);
+  await expect(page.getByText("1/5 paired.")).toBeVisible();
+  await expect(page.locator(".matching .right, .matching .wrong")).toHaveCount(0);
+  await pair(0, 0);
+  await expect(page.getByText("1/5 paired.")).toBeVisible();
+  await pair(1, 1);
+  await pair(2, 2);
+  await pair(3, 4);
+  await expect(submit).toBeDisabled();
+  await pair(4, 3);
+  await submit.click();
+  await expect(page.getByText("3 of 5 correct.")).toBeVisible();
+  await expect(page.locator(".matching .word.right")).toHaveCount(3);
+  await expect(page.locator(".matching .word.wrong")).toHaveCount(2);
+  await page.getByRole("button", { name: "See results" }).click();
+  await expect(page.getByText("3 / 5")).toBeVisible();
+  await expect(page.getByText("Saved to your progress.")).toBeVisible();
   expect(errors).toEqual([]);
 });
