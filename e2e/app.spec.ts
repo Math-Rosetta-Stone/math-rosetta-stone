@@ -291,3 +291,24 @@ test("guests play only the sample terms", async ({ page }) => {
   await expect(page.getByText("Saved to your progress.")).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test("both hangman blanks fill in together", async ({ page }) => {
+  await page.route("**/api/terms", async (route) => {
+    const all: { id: number }[] = await (await route.fetch()).json();
+    const term = all.find((t) => guestTermIds.has(t.id));
+    await route.fulfill({
+      json: [{ ...term, word: "Venn diagram", definition: "A Venn diagram shows sets." }],
+    });
+  });
+  const errors = await open(page);
+  await page.getByRole("button", { name: /Hangman/ }).click();
+  await expect(page.locator(".sentence")).toHaveText("A ____ _______ shows sets.");
+  await page.keyboard.press("n");
+  await page.keyboard.press("a");
+  await expect(page.locator(".sentence")).toHaveText("A __nn __a__a_ shows sets.");
+  await expect(page.locator(".hidden-word span").nth(2)).toHaveText("n");
+  for (const letter of "vedigrm") await page.keyboard.press(letter);
+  await expect(page.locator(".sentence")).toHaveText("A Venn diagram shows sets.");
+  await expect(page.getByText("Solved!")).toBeVisible();
+  expect(errors).toEqual([]);
+});

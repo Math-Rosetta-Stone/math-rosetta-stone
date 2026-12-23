@@ -89,6 +89,11 @@ test("definitions hide their own term outside math", () => {
   );
   assert.equal(hideWord("Recording a record.", "Record (noun)"), "Recording a _____.");
   assert.equal(hideWord("A set of sets.", "Set"), "A _____ of _____.");
+  const show = (letter: string) => "ne".includes(letter);
+  assert.equal(
+    hideWord("A coordinate plane is flat. Coordinate planes, $plane$.", "Coordinate Plane", show),
+    "A ______n__e ___ne is flat. ______n__e ___nes, $plane$.",
+  );
 });
 
 test("typed answers allow typos and word families but not other terms", () => {

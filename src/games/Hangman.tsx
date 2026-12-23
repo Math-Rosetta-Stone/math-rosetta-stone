@@ -13,6 +13,8 @@ export function Hangman({ term, onAnswer }: QuestionProps) {
   const won = [...letters].every((l) => guessed.includes(l));
   const over = won || misses >= hangmanLives;
 
+  const shown = (letter: string) => over || guessed.includes(letter);
+
   function guess(letter: string) {
     if (over || guessed.includes(letter)) return;
     const next = [...guessed, letter];
@@ -35,7 +37,7 @@ export function Hangman({ term, onAnswer }: QuestionProps) {
     <>
       <p className="instruction">Guess the term from its definition.</p>
       <p className="sentence">
-        <MathText text={hideWord(term.definition, term.word)} />
+        <MathText text={hideWord(term.definition, term.word, shown)} />
       </p>
       <div className="gallows-row">
         <HangmanFigure misses={misses} state={won ? "won" : over ? "lost" : "playing"} />
@@ -50,11 +52,10 @@ export function Hangman({ term, onAnswer }: QuestionProps) {
       <p className="hidden-word" aria-live="polite">
         {[...answerText(term.word)].map((c, i) => {
           const lower = c.toLowerCase();
-          const shown = !letters.has(lower) || guessed.includes(lower) || over;
           const missed = over && !won && letters.has(lower) && !guessed.includes(lower);
           return (
             <span key={i} className={c === " " ? "space" : missed ? "missed" : ""}>
-              {shown ? c : " "}
+              {!letters.has(lower) || shown(lower) ? c : " "}
             </span>
           );
         })}

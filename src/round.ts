@@ -162,7 +162,8 @@ export function pickTerms(game: Game, pool: readonly Term[], size: number) {
 }
 
 // Many definitions name their own term ("The quotient is…"), which would give the answer away.
-export function hideWord(definition: string, word: string) {
+// With `show`, the blank mirrors the word instead: one dash per letter until `show` accepts it.
+export function hideWord(definition: string, word: string, show?: (letter: string) => boolean) {
   const parts = answerText(word)
     .split("/")
     .map((w) => w.trim())
@@ -170,11 +171,13 @@ export function hideWord(definition: string, word: string) {
   if (!parts.length) return definition;
   const words = parts.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"));
   const pattern = new RegExp(
-    `(?<![\\p{L}\\p{N}])(?:${words.join("|")})(?:e?s)?(?![\\p{L}\\p{N}])`,
+    `(?<![\\p{L}\\p{N}])(${words.join("|")})(e?s)?(?![\\p{L}\\p{N}])`,
     "giu",
   );
+  const blank = (_match: string, base: string, plural = "") =>
+    show ? base.replace(/[a-z]/gi, (c) => (show(c.toLowerCase()) ? c : "_")) + plural : "_____";
   return definition
     .split(/(\$[^$]*\$)/)
-    .map((part) => (part.startsWith("$") ? part : part.replace(pattern, "_____")))
+    .map((part) => (part.startsWith("$") ? part : part.replace(pattern, blank)))
     .join("");
 }
