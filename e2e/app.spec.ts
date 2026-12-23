@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { guestRounds } from "../shared/types.ts";
 
 // Each test gets a new browser context, so a new guest learner with empty progress.
 async function open(page: Page) {
@@ -199,5 +200,37 @@ test("every screen fits a phone, including a long username", async ({ page }) =>
   await page.getByRole("link", { name: "Progress" }).click();
   await expect(page.getByRole("heading").nth(1)).toBeVisible();
   await fits();
+  expect(errors).toEqual([]);
+});
+
+test("guests are asked to sign up after their free rounds and can then keep playing", async ({
+  page,
+}) => {
+  const errors = await open(page);
+  await expect(page.getByText(`You have ${guestRounds} free rounds left.`)).toBeVisible();
+  for (let i = 0; i < guestRounds - 1; i++) {
+    const saved = await page.request.post("/api/rounds", {
+      data: { id: crypto.randomUUID(), game: "mcq", answers: [{ termId: 1, correct: false }] },
+    });
+    expect(saved.ok()).toBe(true);
+  }
+  await page.reload();
+  await expect(page.getByText("You have 1 free round left.")).toBeVisible();
+  await page.getByRole("radio", { name: "5 terms", exact: true }).click();
+  await page.getByRole("button", { name: /Multiple choice/ }).click();
+  for (let i = 0; i < 5; i++) {
+    await page.locator(".choice").first().click();
+    await page.getByRole("button", { name: i < 4 ? "Next" : "See results" }).click();
+  }
+  await expect(page.getByText("That was your last free round.")).toBeVisible();
+  await page.getByRole("button", { name: "Choose another game" }).click();
+  await page.getByRole("button", { name: /Matching/ }).click();
+
+  await expect(page.getByRole("tab", { name: "Sign up" })).toHaveAttribute("aria-selected", "true");
+  await page.getByLabel("Username").fill("e2e_" + Math.random().toString(36).slice(2, 10));
+  await page.getByLabel("Password").fill("a long password");
+  await page.getByRole("button", { name: "Create account" }).click();
+  await page.getByRole("button", { name: /Matching/ }).click();
+  await expect(page.locator(".matching")).toBeVisible();
   expect(errors).toEqual([]);
 });

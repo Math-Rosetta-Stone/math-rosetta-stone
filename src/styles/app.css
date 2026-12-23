@@ -144,6 +144,14 @@ nav a[aria-current="page"] {
   color: var(--accent);
 }
 
+.guest-note {
+  margin: 0 0 1.25rem;
+}
+.guest-note a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .settings {
   display: flex;
   flex-wrap: wrap;

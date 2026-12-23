@@ -9,7 +9,9 @@ interface Props {
 }
 
 export function Account({ progress, onChange }: Props) {
-  const [mode, setMode] = useState<"login" | "signup">("login");
+  const outOfRounds = progress?.guestRoundsLeft === 0;
+  const [chosen, setMode] = useState<"login" | "signup" | null>(null);
+  const mode = chosen ?? (outOfRounds ? "signup" : "login");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -51,6 +53,12 @@ export function Account({ progress, onChange }: Props) {
 
   return (
     <section className="card account">
+      {outOfRounds && (
+        <p>
+          <strong>You have played all your free rounds.</strong> Create a free account to keep
+          playing. Your progress so far is kept.
+        </p>
+      )}
       <div className="tabs" role="tablist">
         {(["login", "signup"] as const).map((m) => (
           <button

@@ -66,7 +66,14 @@ export function App() {
     if (topic === review && !missed.length) setTopic("");
   }, [topic, missed]);
 
+  const guestLeft = progress?.guestRoundsLeft ?? null;
+
   function start(game: Game) {
+    if (guestLeft === 0) {
+      setSession(null);
+      location.hash = "#/account";
+      return;
+    }
     setSession({ id: roundId(), game, terms: pickTerms(game, pool, size), levelBefore: level });
   }
 
@@ -137,9 +144,10 @@ export function App() {
             </li>
           ))}
         </ul>
+        {guestLeft === 0 && <p>That was your last free round. Sign up to keep playing.</p>}
         <div className="row">
           <button className="primary" onClick={() => start(session.game)}>
-            Play again
+            {guestLeft === 0 ? "Sign up" : "Play again"}
           </button>
           <button className="ghost" onClick={() => setSession(null)}>
             Choose another game
@@ -175,6 +183,14 @@ export function App() {
     body = (
       <section className="home">
         {progress && <LevelCard progress={progress} unlocked={unlocked.length} />}
+        {guestLeft !== null && (
+          <p className="guest-note">
+            {guestLeft === 0
+              ? "You have played all your free rounds. "
+              : `You have ${guestLeft} free ${guestLeft === 1 ? "round" : "rounds"} left. `}
+            <a href="#/account">Sign up</a> to keep playing and save your progress.
+          </p>
+        )}
         <div className="settings">
           <label>
             Topic

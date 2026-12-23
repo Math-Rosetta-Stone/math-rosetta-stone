@@ -2,7 +2,7 @@ import compression from "compression";
 import express, { type ErrorRequestHandler } from "express";
 import type { Pool } from "pg";
 import { z } from "zod";
-import { gameIds } from "../shared/types.ts";
+import { gameIds, guestRounds } from "../shared/types.ts";
 import {
   adoptGuestRounds,
   createAccount,
@@ -15,7 +15,7 @@ import {
   tooManyFailures,
 } from "./auth.ts";
 import { catalog } from "./db.ts";
-import { progress, saveRound } from "./progress.ts";
+import { GuestLimitError, progress, saveRound } from "./progress.ts";
 
 const roundSchema = z.object({
   id: z.uuid(),
@@ -35,6 +35,10 @@ const roundSchema = z.object({
 const reportError: ErrorRequestHandler = (error, _req, res, _next) => {
   if (error.type === "entity.parse.failed" || error.type === "entity.too.large") {
     res.status(error.status).json({ error: "Invalid JSON request." });
+  } else if (error instanceof GuestLimitError) {
+    res.status(403).json({
+      error: `You have played your ${guestRounds} free rounds. Sign up to keep playing.`,
+    });
   } else if (error.code === "23505" && error.constraint === "users_username_key") {
     res.status(409).json({ error: "That username is taken." });
   } else if (error.code === "23503") {
@@ -111,7 +115,7 @@ export function createApp(pool: Pool) {
       return;
     }
     const learner = await identify(pool, req, res);
-    const created = await saveRound(pool, learner.id, parsed.data);
+    const created = await saveRound(pool, learner.id, parsed.data, learner.guest);
     res.status(created ? 201 : 200).json(await progress(pool, learner.id, learner.user));
   });
   app.use("/api", (_req, res) => res.status(404).json({ error: "Unknown endpoint." }));

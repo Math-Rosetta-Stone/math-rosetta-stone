@@ -5,6 +5,7 @@ import test from "node:test";
 import { extract } from "../scripts/excel.ts";
 import { createApp } from "../server/api.ts";
 import { catalog, install } from "../server/db.ts";
+import { guestRounds } from "../shared/types.ts";
 import { temporaryDatabase } from "./database.ts";
 
 test("real PostgreSQL import, round transactions and learner isolation", async (t) => {
@@ -227,6 +228,30 @@ test("real PostgreSQL import, round transactions and learner isolation", async (
 
     const stored = await pool.query("SELECT password_hash FROM rosetta.users");
     assert.match(stored.rows[0].password_hash, /^scrypt\$/);
+  });
+
+  await t.test("guests must sign up after their free rounds", async () => {
+    const guest = { cookie: cookieOf(await fetch(url + "/progress")) };
+    const newRound = () => ({
+      id: randomUUID(),
+      game: "mcq",
+      answers: [{ termId: 1, correct: true }],
+    });
+    const rounds = Array.from({ length: guestRounds + 3 }, newRound);
+    const saved = await Promise.all(rounds.map((r) => post("/rounds", r, guest)));
+    assert.equal(saved.filter((r) => r.status === 201).length, guestRounds);
+    assert.equal(saved.filter((r) => r.status === 403).length, 3);
+    const accepted = rounds[saved.findIndex((r) => r.status === 201)];
+    assert.equal((await post("/rounds", accepted, guest)).status, 200, "retries still succeed");
+    const state = await (await fetch(url + "/progress", { headers: guest })).json();
+    assert.equal(state.guestRoundsLeft, 0);
+
+    const signup = await post("/signup", { username: "grace", password: "correct horse" }, guest);
+    assert.equal((await signup.json()).guestRoundsLeft, null);
+    const account = { cookie: cookieOf(signup) };
+    const next = await post("/rounds", newRound(), account);
+    assert.equal(next.status, 201);
+    assert.equal((await next.json()).games[0].rounds, guestRounds + 1);
   });
 
   await t.test("repeated wrong passwords are rate limited", async () => {

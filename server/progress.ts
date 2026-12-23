@@ -1,16 +1,33 @@
 import type { Pool } from "pg";
 import { levelState } from "../shared/levels.ts";
-import type { GameStats, Progress, Round, User } from "../shared/types.ts";
+import {
+  guestRounds,
+  type GameStats,
+  type Progress,
+  type Round,
+  type User,
+} from "../shared/types.ts";
 import { transaction } from "./db.ts";
 
-export async function saveRound(pool: Pool, learner: string, round: Round) {
+export class GuestLimitError extends Error {}
+
+export async function saveRound(pool: Pool, learner: string, round: Round, guest: boolean) {
   return transaction(pool, async (client) => {
+    // One guest's rounds are saved one at a time, so parallel requests cannot pass the limit.
+    if (guest) await client.query("SELECT pg_advisory_xact_lock(hashtext($1))", [learner]);
     const inserted = await client.query(
       "INSERT INTO rosetta.rounds (learner, id, game) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING",
       [learner, round.id, round.game],
     );
     // Retrying after a lost response must not count a round twice.
     if (!inserted.rowCount) return false;
+    if (guest) {
+      const { rows } = await client.query<{ count: number }>(
+        "SELECT count(*)::int AS count FROM rosetta.rounds WHERE learner = $1",
+        [learner],
+      );
+      if (rows[0].count > guestRounds) throw new GuestLimitError();
+    }
     await client.query(
       `INSERT INTO rosetta.answers (learner, round_id, term_id, correct)
        SELECT $1, $2, "termId", correct
@@ -53,5 +70,8 @@ export async function progress(
     mastered,
     ...levelState(terms, new Set(mastered)),
     user,
+    guestRoundsLeft: user
+      ? null
+      : Math.max(0, guestRounds - games.reduce((sum, game) => sum + game.rounds, 0)),
   };
 }
