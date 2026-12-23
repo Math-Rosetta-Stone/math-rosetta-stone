@@ -1,4 +1,3 @@
-import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/nunito";
 import "katex/dist/katex.min.css";
 import "./styles/app.css";

@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.18.0" },
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
     "dev": "node --env-file-if-exists=.env server/index.ts --dev",
     "start": "node --env-file-if-exists=.env server/index.ts",
@@ -20,7 +22,6 @@
     "check": "npm run lint && npm test && npm run build"
   },
   "dependencies": {
-    "@fontsource-variable/dm-sans": "^5.2.0",
     "@fontsource-variable/nunito": "^5.2.0",
     "compression": "^1.8.1",
     "express": "^5.3.0",

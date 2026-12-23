@@ -18,6 +18,7 @@ import { pickTerms, shuffle } from "./round.ts";
 import { storyLevels, type StoryLevel } from "./story/levels.ts";
 import { Story } from "./story/Story.tsx";
 import { Account } from "./ui/Account.tsx";
+import { Backdrop, Celebration } from "./ui/Decor.tsx";
 import { Dictionary } from "./ui/Dictionary.tsx";
 import { ProgressView } from "./ui/ProgressView.tsx";
 
@@ -146,6 +147,7 @@ export function App() {
     const nextLevel = levels?.[story!.level];
     body = (
       <section className="card results">
+        {score / session.answers.length >= 0.8 && <Celebration />}
         <h2>{story ? `${story.topic}, level ${story.level}` : games[session.game].title}</h2>
         <p className="big">
           {score} / {session.answers.length}
@@ -293,7 +295,12 @@ export function App() {
                   ? "This game has no terms for this topic."
                   : "";
             return (
-              <button key={id} className="card game" disabled={!!blocked} onClick={() => start(id)}>
+              <button
+                key={id}
+                className={`card game game-${id}`}
+                disabled={!!blocked}
+                onClick={() => start(id)}
+              >
                 <info.icon size={28} />
                 <strong>{info.title}</strong>
                 <span>{blocked || info.blurb}</span>
@@ -306,46 +313,51 @@ export function App() {
   }
 
   const tabs: [Screen, string, typeof MapIcon][] = [
-    ["practice", "Practice", Dumbbell],
     ["story", "Story", MapIcon],
+    ["practice", "Practice", Dumbbell],
     ["dictionary", "Dictionary", BookOpen],
     ["progress", "Progress", ChartColumn],
   ];
   return (
-    <main className="shell">
+    <>
+      <Backdrop />
       <header className="top">
-        <h1>Math Rosetta Stone</h1>
-        <nav>
-          {tabs.map(([id, label, Icon]) => (
+        <div className="bar">
+          <h1>
+            <img src="/icon.svg" alt="" width={38} height={38} /> Math Rosetta Stone
+          </h1>
+          <nav>
+            {tabs.map(([id, label, Icon]) => (
+              <a
+                key={id}
+                href={"#/" + (id === "practice" ? "" : id)}
+                aria-current={screen === id && !session ? "page" : undefined}
+                onClick={() => setSession(null)}
+              >
+                <Icon size={18} /> {label}
+                {id === "story" && <span className="beta">Beta</span>}
+              </a>
+            ))}
             <a
-              key={id}
-              href={"#/" + (id === "practice" ? "" : id)}
-              aria-current={screen === id && !session ? "page" : undefined}
+              href="#/account"
+              className={progress?.user ? "account-link signed-in" : "account-link"}
+              aria-current={screen === "account" && !session ? "page" : undefined}
               onClick={() => setSession(null)}
             >
-              <Icon size={18} /> {label}
-              {id === "story" && <span className="beta">Beta</span>}
+              {progress?.user ? (
+                <>
+                  <UserRound size={18} /> <span>{progress.user.username}</span>
+                </>
+              ) : (
+                <>
+                  <LogIn size={18} /> Log in
+                </>
+              )}
             </a>
-          ))}
-          <a
-            href="#/account"
-            className={progress?.user ? "account-link signed-in" : "account-link"}
-            aria-current={screen === "account" && !session ? "page" : undefined}
-            onClick={() => setSession(null)}
-          >
-            {progress?.user ? (
-              <>
-                <UserRound size={18} /> <span>{progress.user.username}</span>
-              </>
-            ) : (
-              <>
-                <LogIn size={18} /> Log in
-              </>
-            )}
-          </a>
-        </nav>
+          </nav>
+        </div>
       </header>
-      {body}
-    </main>
+      <main className="shell">{body}</main>
+    </>
   );
 }

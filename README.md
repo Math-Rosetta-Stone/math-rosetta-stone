@@ -8,7 +8,7 @@ Practice math vocabulary through six games, with a dictionary of illustrations a
 - **Accounts:** guests are tracked by an anonymous cookie. Signing up keeps guest progress, and logging in merges it into the account. Passwords are hashed with scrypt, and sessions are stored in PostgreSQL.
 - **Guests:** they play a fixed sample of 40 terms (four per topic, levels 1 to 5) and can finish 10 rounds, then need an account. The server enforces the round limit; the sample is chosen in the browser. Edit both in `shared/guest.ts`. Clearing cookies starts a new guest.
 - **Practice:** signed-in learners can play any term in any game, by topic or all together.
-- **Story (beta):** each topic is a land with a path of 3 to 12 short levels, easiest terms first. Getting half of a level's terms right once opens the next. Right answers in practice count too, and a level never locks again. The rules are in `src/story/levels.ts` and the map art is in `public/lands/`.
+- **Story (beta):** each topic is a land with a path of 3 to 12 short levels, easiest terms first. Getting half of a level's terms right once opens the next. Right answers in practice count too, and a level never locks again. The rules are in `src/story/levels.ts` and the map art is in `public/lands/` (generated with Codex).
 - **Progress:** accuracy per game and per topic, terms mastered (latest answer right) and story levels.
 - **Typed answers:** typos and word families ("divide" for "Division") count as correct, with the exact term shown. Typing a different catalog term never counts (`grade` in `src/round.ts`).
 

@@ -4,7 +4,7 @@ import { hideWord, shuffle } from "../round.ts";
 import { MathText } from "../ui/MathText.tsx";
 
 export const boardSize = 5;
-const pairColors = ["#2563eb", "#d97706", "#7c3aed", "#0891b2", "#db2777"];
+const pairColors = ["#2563eb", "#d97706", "#334155", "#0891b2", "#db2777"];
 
 type Side = "word" | "definition";
 interface Pick {

@@ -167,7 +167,7 @@ test("story mode opens the next level after passing one", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" }); // The current level pulses.
   const errors = await open(page);
   await page.getByRole("link", { name: "Story" }).click();
-  await expect(page.locator(".island")).toHaveCount(10);
+  await expect(page.locator(".region")).toHaveCount(10);
   await page.getByRole("link", { name: /Algebra/ }).click();
   await expect(page.getByRole("link", { name: "Sign up to play" })).toBeVisible();
 
@@ -199,7 +199,7 @@ test("story mode opens the next level after passing one", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Level 1, done" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Level 2, open" })).toBeVisible();
   await page.getByRole("link", { name: "Back to the map" }).click();
-  await expect(page.getByRole("link", { name: /Algebra 1 of 3 levels/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Algebra, 1 of 3 levels" })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -230,7 +230,7 @@ test("every screen fits a phone, including a long username", async ({ page }) =>
   await expect(page.getByRole("heading", { name: "Topics" })).toBeVisible();
   await fits();
   await page.getByRole("link", { name: "Story" }).click();
-  await expect(page.locator(".island").first()).toBeVisible();
+  await expect(page.locator(".region").first()).toBeVisible();
   await fits();
   await page.getByRole("link", { name: /Calculus/ }).click();
   await expect(page.getByRole("button", { name: "Level 12, locked" })).toBeVisible();

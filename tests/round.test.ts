@@ -1,4 +1,5 @@
-import { lands } from "../src/story/lands.ts";
+import { lands, placeStops } from "../src/story/lands.ts";
+import { regions } from "../src/story/world.ts";
 import { maxLevels, storyLevels } from "../src/story/levels.ts";
 import { extract } from "../scripts/excel.ts";
 import { guestTermIds } from "../shared/guest.ts";
@@ -130,11 +131,23 @@ test("story levels cover every term once, fit the map and never lock again", asy
   const { terms } = await extract();
   const topics = new Set(terms.map((term) => term.topic));
   assert.deepEqual(new Set(Object.keys(lands)), topics, "every topic has a land");
+  assert.deepEqual(new Set(Object.keys(regions)), topics, "every topic is on the world map");
   for (const topic of topics) {
     const own = terms.filter((term) => term.topic === topic);
     const fresh = storyLevels(terms, topic, new Set());
-    assert.equal(lands[topic].stops.length, maxLevels);
     assert(fresh.length >= 3 && fresh.length <= maxLevels, topic);
+    const stops = placeStops(lands[topic].trail, fresh.length);
+    assert.equal(stops.length, fresh.length);
+    assert.deepEqual(stops[0], lands[topic].trail[0]);
+    for (const [i, a] of stops.entries()) {
+      assert(
+        a.every((v) => v >= 5 && v <= 95),
+        `${topic} stop ${i + 1} is inside the picture`,
+      );
+      for (const b of stops.slice(i + 1)) {
+        assert(Math.hypot(a[0] - b[0], (a[1] - b[1]) / 1.5) > 6, `${topic} stops overlap`);
+      }
+    }
     assert.deepEqual(
       fresh.flatMap((l) => l.terms.map((t) => t.id)).sort((a, b) => a - b),
       own.map((t) => t.id).sort((a, b) => a - b),
