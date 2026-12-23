@@ -7,7 +7,8 @@ upstream app {
     server app:3000 resolve;
 }
 
-limit_req_zone $binary_remote_addr zone=api_limit:10m rate=10r/s;
+# Per address. A whole class can share one campus address, so this only stops floods.
+limit_req_zone $binary_remote_addr zone=api_limit:10m rate=50r/s;
 
 server {
     listen 80;
@@ -41,7 +42,7 @@ server {
     client_max_body_size 64k;
 
     location /api/ {
-        limit_req zone=api_limit burst=20 nodelay;
+        limit_req zone=api_limit burst=200 nodelay;
         proxy_pass http://app;
         include /etc/nginx/proxy_params;
     }
