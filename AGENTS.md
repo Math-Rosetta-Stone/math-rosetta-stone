@@ -1,6 +1,6 @@
 # Agent guide
 
-Math vocabulary practice: six games, a dictionary with translations, accounts and levels.
+Math vocabulary practice: six games, a dictionary with translations, accounts, practice and a story mode (beta).
 Read `README.md` for setup, deployment and data updates. This file covers what you need to change code safely.
 
 ## Commands
@@ -19,19 +19,20 @@ The browser tests create `e2e_*` accounts, so do not point them at the real site
 
 ## Where things are
 
-| Path                                          | Purpose                                                                          |
-| --------------------------------------------- | -------------------------------------------------------------------------------- |
-| `src/App.tsx`                                 | Screens (hash routes), round setup, results                                      |
-| `src/games/`                                  | One component per game; `index.ts` registers them, `Play.tsx` runs a round       |
-| `src/round.ts`                                | Pure game logic: answer grading, options, blanks, hiding the term in definitions |
-| `src/ui/`, `src/styles/app.css`               | Other screens and all styles                                                     |
-| `shared/`                                     | Types, level rule and guest limits, used by both browser and server              |
-| `server/api.ts`                               | All HTTP routes and input validation                                             |
-| `server/auth.ts`, `progress.ts`, `db.ts`      | Accounts and sessions, saved rounds, database access                             |
-| `server/schema.sql`                           | Whole schema, reapplied on every start                                           |
-| `scripts/`                                    | Workbook import and image lookup                                                 |
-| `data/`, `public/terms/`                      | Term workbook, reviewed fixes, illustrations                                     |
-| `deploy/nginx/`, `compose.yaml`, `Dockerfile` | Production stack                                                                 |
+| Path                                          | Purpose                                                                              |
+| --------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `src/App.tsx`                                 | Screens (hash routes), round setup, results                                          |
+| `src/games/`                                  | One component per game; `index.ts` registers them, `Play.tsx` runs a round           |
+| `src/round.ts`                                | Pure game logic: answer grading, options, blanks, hiding the term in definitions     |
+| `src/story/`                                  | Story map: `lands.ts` places the level stops on the art, `levels.ts` holds the rules |
+| `src/ui/`, `src/styles/app.css`               | Other screens and all styles                                                         |
+| `shared/`                                     | Types and guest limits, used by both browser and server                              |
+| `server/api.ts`                               | All HTTP routes and input validation                                                 |
+| `server/auth.ts`, `progress.ts`, `db.ts`      | Accounts and sessions, saved rounds, database access                                 |
+| `server/schema.sql`                           | Whole schema, reapplied on every start                                               |
+| `scripts/`                                    | Workbook import and image lookup                                                     |
+| `data/`, `public/terms/`                      | Term workbook, reviewed fixes, illustrations                                         |
+| `deploy/nginx/`, `compose.yaml`, `Dockerfile` | Production stack                                                                     |
 
 ## Rules that are easy to break
 

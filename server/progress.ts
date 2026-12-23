@@ -1,7 +1,12 @@
 import type { Pool } from "pg";
 import { guestRounds } from "../shared/guest.ts";
-import { levelState } from "../shared/levels.ts";
-import { type GameStats, type Progress, type Round, type User } from "../shared/types.ts";
+import {
+  type GameStats,
+  type Progress,
+  type Round,
+  type TopicStats,
+  type User,
+} from "../shared/types.ts";
 import { transaction } from "./db.ts";
 
 export class GuestLimitError extends Error {}
@@ -46,24 +51,31 @@ export async function progress(
       WHERE r.learner = $1 GROUP BY r.game`,
     [learner],
   );
-  const { rows: latest } = await pool.query<{ term_id: number; correct: boolean }>(
-    `SELECT DISTINCT ON (a.term_id) a.term_id, a.correct
+  const { rows: topics } = await pool.query<TopicStats>(
+    `SELECT t.topic, count(*)::int AS attempted,
+            (count(*) FILTER (WHERE a.correct))::int AS correct
+       FROM rosetta.answers a JOIN rosetta.terms t ON t.id = a.term_id
+      WHERE a.learner = $1 GROUP BY t.topic`,
+    [learner],
+  );
+  // One row per term: its latest answer, and whether any answer was ever right.
+  const { rows: latest } = await pool.query<{ term_id: number; correct: boolean; solved: boolean }>(
+    `SELECT DISTINCT ON (a.term_id) a.term_id, a.correct,
+            bool_or(a.correct) OVER (PARTITION BY a.term_id) AS solved
        FROM rosetta.answers a
        JOIN rosetta.rounds r ON (a.learner, a.round_id) = (r.learner, r.id)
       WHERE a.learner = $1
       ORDER BY a.term_id, r.completed_at DESC, r.id DESC`,
     [learner],
   );
-  const { rows: terms } = await pool.query<{ id: number; level: number }>(
-    "SELECT id, level FROM rosetta.terms",
-  );
-  const mastered = latest.filter((answer) => answer.correct).map((answer) => answer.term_id);
+  const ids = (rows: typeof latest) => rows.map((answer) => answer.term_id);
   return {
     games,
+    topics,
     practiced: latest.length,
-    review: latest.filter((answer) => !answer.correct).map((answer) => answer.term_id),
-    mastered,
-    ...levelState(terms, new Set(mastered)),
+    review: ids(latest.filter((answer) => !answer.correct)),
+    mastered: ids(latest.filter((answer) => answer.correct)),
+    solved: ids(latest.filter((answer) => answer.solved)),
     user,
     guestRoundsLeft: user
       ? null

@@ -127,51 +127,79 @@ test("sign up, log out and log back in keeps progress", async ({ page }) => {
   expect(errors.filter((e) => !e.includes("401"))).toEqual([]);
 });
 
-test("mastering level 1 terms levels up and unlocks more terms", async ({ page }) => {
-  const errors = await open(page);
-  const terms: { id: number; level: number; word: string; image: string | null }[] = await (
-    await page.request.get("/api/terms")
-  ).json();
-  await expect(page.locator(".level")).toHaveCount(0); // Levels start with an account.
-  await page.request.post("/api/signup", {
+const signUp = (page: Page) =>
+  page.request.post("/api/signup", {
     data: {
       username: "e2e_" + Math.random().toString(36).slice(2, 10),
       password: "a long password",
     },
   });
-  const level1 = terms.filter((t) => t.level === 1);
-  const needed = Math.ceil(level1.length * 0.6);
-  // Master all level 1 terms without pictures and some with, leaving the rest to play.
-  const seeded = [...level1.filter((t) => !t.image), ...level1.filter((t) => t.image)].slice(
-    0,
-    needed - 1,
-  );
-  const seed = await page.request.post("/api/rounds", {
+
+test("practice opens every term with an account and progress shows each topic", async ({
+  page,
+}) => {
+  const errors = await open(page);
+  await signUp(page);
+  const terms: { id: number; topic: string }[] = await (
+    await page.request.get("/api/terms")
+  ).json();
+  const algebra = terms.filter((t) => t.topic === "Algebra");
+  await page.request.post("/api/rounds", {
     data: {
       id: crypto.randomUUID(),
       game: "mcq",
-      answers: seeded.map((t) => ({ termId: t.id, correct: true })),
+      answers: algebra.slice(0, 4).map((t, i) => ({ termId: t.id, correct: i > 0 })),
     },
   });
-  expect(seed.ok()).toBe(true);
   await page.reload();
-  await expect(page.getByText(`Level 1 · ${level1.length} terms unlocked`)).toBeVisible();
-  await expect(page.getByText("Master 1 more level 1 term")).toBeVisible();
+  await expect(page.getByText("sample terms")).toHaveCount(0);
+  await page.getByLabel("Topic").selectOption("Algebra");
+  await page.getByRole("button", { name: /Multiple choice/ }).click();
+  await expect(page.getByText(`0/${algebra.length}`)).toBeVisible();
+  await page.getByRole("link", { name: "Progress" }).click();
+  await expect(page.getByRole("row", { name: /^Algebra 75% \(3\/4\) 3\/9/ })).toBeVisible();
+  await page.getByRole("link", { name: "Dictionary" }).click();
+  await expect(page.locator(".tag.locked")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
 
-  const byImage = new Map(terms.map((t) => [t.image, t.word]));
-  await page.getByRole("radio", { name: "15 terms" }).click();
-  await page.getByRole("button", { name: /Name the picture/ }).click();
-  for (let i = 0; i < 15; i++) {
-    const src = await page.locator(".prompt img").getAttribute("src");
-    await page.getByLabel("Term").fill(byImage.get(src)!.replace(/\s*\(.*\)/, ""));
-    await page.keyboard.press("Enter");
-    await expect(page.getByText("Correct!")).toBeVisible();
-    await page.keyboard.press("Enter");
+test("story mode opens the next level after passing one", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" }); // The current level pulses.
+  const errors = await open(page);
+  await page.getByRole("link", { name: "Story" }).click();
+  await expect(page.locator(".island")).toHaveCount(10);
+  await page.getByRole("link", { name: /Algebra/ }).click();
+  await expect(page.getByRole("link", { name: "Sign up to play" })).toBeVisible();
+
+  await signUp(page);
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Level 2, locked" })).toBeVisible();
+  await page.getByRole("button", { name: "Level 2, locked" }).click();
+  await expect(page.getByText("Finish level 1 to unlock these terms.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Play", exact: true })).toHaveCount(0);
+
+  const play = async () => {
+    for (let i = 0; i < 3; i++) {
+      await page.locator(".choice").first().click();
+      await page.getByRole("button", { name: i < 2 ? "Next" : "See results" }).click();
+    }
+    await expect(page.getByText("Saved to your progress.")).toBeVisible();
+  };
+  await page.getByRole("button", { name: "Level 1, open" }).click();
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await play();
+  // Answers are random, so keep trying until two of the three terms have been right.
+  for (let i = 0; i < 40 && (await page.getByText("Level 1 complete!").count()) === 0; i++) {
+    await expect(page.getByText(/more terms? right to pass/)).toBeVisible();
+    await page.getByRole("button", { name: "Try again" }).click();
+    await play();
   }
-  await expect(page.getByText(/Level up! You reached level 2/)).toBeVisible();
-  await page.getByRole("button", { name: "Choose another game" }).click();
-  const unlocked = terms.filter((t) => t.level <= 2).length;
-  await expect(page.getByText(`Level 2 · ${unlocked} terms unlocked`)).toBeVisible();
+  await expect(page.getByText("Level 1 complete! Level 2 is open.")).toBeVisible();
+  await page.getByRole("button", { name: "Back to the map" }).click();
+  await expect(page.getByRole("button", { name: "Level 1, done" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Level 2, open" })).toBeVisible();
+  await page.getByRole("link", { name: "Back to the map" }).click();
+  await expect(page.getByRole("link", { name: /Algebra 1 of 3 levels/ })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -199,7 +227,13 @@ test("every screen fits a phone, including a long username", async ({ page }) =>
   await expect(page.locator(".entries li").first()).toBeVisible();
   await fits();
   await page.getByRole("link", { name: "Progress" }).click();
-  await expect(page.getByRole("heading").nth(1)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Topics" })).toBeVisible();
+  await fits();
+  await page.getByRole("link", { name: "Story" }).click();
+  await expect(page.locator(".island").first()).toBeVisible();
+  await fits();
+  await page.getByRole("link", { name: /Calculus/ }).click();
+  await expect(page.getByRole("button", { name: "Level 12, locked" })).toBeVisible();
   await fits();
   expect(errors).toEqual([]);
 });

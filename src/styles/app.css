@@ -691,22 +691,39 @@ td {
     align-items: stretch;
   }
   nav {
+    gap: 0;
     width: 100%;
     justify-content: space-between;
   }
   nav a {
     display: block;
-    padding: 0.45rem 0.6rem;
+    padding: 0.45rem 0.35rem;
+    font-size: 0.86rem;
     white-space: nowrap;
   }
+  nav a .beta,
   nav a svg {
     display: none;
   }
-  /* The account link shows the username, which can be long. */
-  nav a:last-child {
-    min-width: 0;
+  /* A username can be long, so phones show the icon and keep the name for screen readers. */
+  nav a.signed-in svg {
+    display: block;
+    margin: 0.15rem 0;
+  }
+  nav a.signed-in span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
     overflow: hidden;
-    text-overflow: ellipsis;
+    clip-path: inset(50%);
+  }
+  .topics th,
+  .topics td {
+    padding: 0.5rem 0.4rem;
+    font-size: 0.85rem;
+  }
+  .topics .muted {
+    display: block;
   }
   .entries summary {
     flex-wrap: wrap;
@@ -716,38 +733,13 @@ td {
   }
 }
 
-.level {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
-}
 .level svg {
   flex: none;
-}
-.level-badge {
-  flex: none;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--accent);
-  color: #fff;
-  font:
-    800 1.5rem "Nunito Variable",
-    sans-serif;
 }
 .level-info {
   flex: 1;
   display: grid;
   gap: 0.4rem;
-}
-.level-info .muted {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: 0.9rem;
 }
 .level-up {
   display: flex;
@@ -794,4 +786,169 @@ td {
 .typed input[type="password"],
 .account input {
   font-size: 1rem;
+}
+
+.beta {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 0 0.4rem;
+}
+.topics + .hint {
+  margin-top: 0.5rem;
+}
+.topics .meter {
+  display: block;
+  height: 6px;
+  max-width: 140px;
+  margin-top: 0.3rem;
+}
+
+.world {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5rem 0.5rem;
+  padding: 1.5rem 1rem 3rem;
+  border-radius: 20px;
+  background: #4bb3e6 url("/lands/water.svg") center / 1000px;
+}
+.world .shapes {
+  position: absolute;
+}
+.island {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  line-height: 1.25;
+  text-shadow: 0 1px 3px #0b3a5b;
+  border-radius: 16px;
+  transition: transform 0.2s;
+}
+.island:nth-child(even of .island) {
+  translate: 0 1.75rem;
+}
+/* The white and pale blue edges are the beach and shallow water around the island. */
+.island-art {
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 5px #c9f1ff)
+    drop-shadow(0 6px 5px #0b4a7566);
+  transition: filter 0.2s;
+}
+.island img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.15;
+  object-fit: cover;
+  clip-path: url("#island-a");
+}
+.island:nth-child(odd of .island) img {
+  clip-path: url("#island-b");
+}
+.island:hover,
+.island:focus-visible {
+  transform: scale(1.1);
+  z-index: 1;
+}
+.island:hover .island-art,
+.island:focus-visible .island-art {
+  filter: drop-shadow(0 0 2px #fde047) drop-shadow(0 0 2px #fde047) drop-shadow(0 0 10px #fef08a)
+    drop-shadow(0 10px 8px #0b4a7588);
+}
+.island-progress {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.land-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.land-bar h2 {
+  margin: 0;
+}
+.land-bar a {
+  color: inherit;
+}
+.land {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.land img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.stop {
+  position: absolute;
+  translate: -50% -50%;
+  width: clamp(28px, 5%, 46px);
+  aspect-ratio: 1;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: var(--accent);
+  color: #fff;
+  font:
+    800 clamp(0.8rem, 2vw, 1.1rem) "Nunito Variable",
+    sans-serif;
+  box-shadow: 0 2px 6px #0006;
+}
+.stop.done {
+  background: var(--right);
+}
+.stop.locked {
+  background: #64748b;
+}
+.stop[aria-pressed="true"] {
+  outline: 3px solid #fde047;
+  outline-offset: 1px;
+}
+.stop.current {
+  animation: beckon 1.4s ease-in-out infinite;
+}
+@keyframes beckon {
+  50% {
+    transform: scale(1.18);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stop.current {
+    animation: none;
+  }
+}
+.level-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.level-panel > div {
+  flex: 1 1 260px;
+}
+.level-panel h3,
+.level-panel p {
+  margin: 0 0 0.3rem;
+}
+.level-panel .primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+}
+@media (max-width: 700px) {
+  .world {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }

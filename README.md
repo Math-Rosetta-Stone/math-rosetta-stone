@@ -5,9 +5,11 @@ Practice math vocabulary through six games, with a dictionary of illustrations a
 - **Stack:** React + Vite frontend, Express API, PostgreSQL through `pg` (no ORM).
 - **Data:** `data/terms.xlsx` is the source of truth. `data/errata.json` holds reviewed fixes, applied only while the original cell is unchanged. Images live in `public/terms/`.
 - **Games:** multiple choice, matching, fill in the blank, name the picture, listening (browser speech), hangman.
-- **Progress:** guests are tracked by an anonymous cookie. Signing up keeps guest progress, and logging in merges it into the account. Passwords are hashed with scrypt, and sessions are stored in PostgreSQL.
+- **Accounts:** guests are tracked by an anonymous cookie. Signing up keeps guest progress, and logging in merges it into the account. Passwords are hashed with scrypt, and sessions are stored in PostgreSQL.
 - **Guests:** they play a fixed sample of 40 terms (four per topic, levels 1 to 5) and can finish 10 rounds, then need an account. The server enforces the round limit; the sample is chosen in the browser. Edit both in `shared/guest.ts`. Clearing cookies starts a new guest.
-- **Levels:** signed-in learners start at workbook level 1 and only see terms up to their level. Mastering 60% of the terms at the current level (latest answer correct) unlocks the next. The rule lives in `shared/levels.ts`.
+- **Practice:** signed-in learners can play any term in any game, by topic or all together.
+- **Story (beta):** each topic is a land with a path of 3 to 12 short levels, easiest terms first. Getting half of a level's terms right once opens the next. Right answers in practice count too, and a level never locks again. The rules are in `src/story/levels.ts` and the map art is in `public/lands/`.
+- **Progress:** accuracy per game and per topic, terms mastered (latest answer right) and story levels.
 - **Typed answers:** typos and word families ("divide" for "Division") count as correct, with the exact term shown. Typing a different catalog term never counts (`grade` in `src/round.ts`).
 
 New here? Run it locally with the steps below, then read [AGENTS.md](AGENTS.md) for the code map, the rules that are easy to break and how to add a game. AI agents read the same file.

@@ -1,4 +1,12 @@
-import { BookOpen, ChartColumn, House, LogIn, Sparkles, UserRound } from "lucide-react";
+import {
+  BookOpen,
+  ChartColumn,
+  Dumbbell,
+  LogIn,
+  Map as MapIcon,
+  Sparkles,
+  UserRound,
+} from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { guestTermIds } from "../shared/guest.ts";
 import { gameIds, type Answer, type Game, type Progress, type Term } from "../shared/types.ts";
@@ -6,14 +14,15 @@ import { loadProgress, loadTerms, roundId, saveRound } from "./api.ts";
 import { games } from "./games/index.ts";
 import { canSpeak } from "./games/Listen.tsx";
 import { Play } from "./games/Play.tsx";
-import { pickTerms } from "./round.ts";
+import { pickTerms, shuffle } from "./round.ts";
+import { storyLevels, type StoryLevel } from "./story/levels.ts";
+import { Story } from "./story/Story.tsx";
 import { Account } from "./ui/Account.tsx";
 import { Dictionary } from "./ui/Dictionary.tsx";
-import { LevelCard } from "./ui/LevelCard.tsx";
 import { ProgressView } from "./ui/ProgressView.tsx";
 
-type Screen = "home" | "dictionary" | "progress" | "account";
-const screens: Screen[] = ["dictionary", "progress", "account"];
+type Screen = "practice" | "story" | "dictionary" | "progress" | "account";
+const screens: Screen[] = ["story", "dictionary", "progress", "account"];
 const review = "__review__";
 const sizes = [5, 10, 15];
 
@@ -21,22 +30,29 @@ interface Session {
   id: string;
   game: Game;
   terms: Term[];
-  levelBefore: number;
+  story?: { topic: string; level: number };
   answers?: Answer[];
   saved?: boolean;
   error?: string;
 }
 
-function screenFromHash(): Screen {
-  const name = location.hash.slice(2) as Screen;
-  return screens.includes(name) ? name : "home";
+// "#/progress", or "#/story/Algebra" for one land. Anything else is practice.
+function routeFromHash(): { screen: Screen; land: string } {
+  const [name, ...rest] = location.hash.slice(2).split("/");
+  let land = "";
+  try {
+    land = decodeURIComponent(rest.join("/"));
+  } catch {
+    // A mistyped address shows the whole map.
+  }
+  return { screen: screens.find((s) => s === name) ?? "practice", land };
 }
 
 export function App() {
   const [terms, setTerms] = useState<Term[] | null>(null);
   const [loadError, setLoadError] = useState("");
   const [progress, setProgress] = useState<Progress | null>(null);
-  const [screen, setScreen] = useState(screenFromHash);
+  const [{ screen, land }, setRoute] = useState(routeFromHash);
   const [topic, setTopic] = useState("");
   const [size, setSize] = useState(10);
   const [session, setSession] = useState<Session | null>(null);
@@ -45,7 +61,7 @@ export function App() {
     loadTerms().then(setTerms, (e: Error) => setLoadError(e.message));
     loadProgress().then(setProgress, () => {});
     const onHash = () => {
-      setScreen(screenFromHash());
+      setRoute(routeFromHash());
       setSession(null);
     };
     window.addEventListener("hashchange", onHash);
@@ -54,12 +70,11 @@ export function App() {
 
   const topics = useMemo(() => [...new Set(terms?.map((t) => t.topic))].sort(), [terms]);
   const missed = useMemo(() => progress?.review ?? [], [progress]);
-  const level = progress?.level ?? 1;
-  // Guests play a fixed sample across topics. Levels start once they have an account.
+  // Guests play a fixed sample across topics. With an account, every term is open in practice.
   const guest = progress !== null && !progress.user;
   const unlocked = useMemo(
-    () => (terms ?? []).filter((t) => (guest ? guestTermIds.has(t.id) : t.level <= level)),
-    [terms, guest, level],
+    () => (terms ?? []).filter((t) => !guest || guestTermIds.has(t.id)),
+    [terms, guest],
   );
   const pool = useMemo(
     () =>
@@ -80,7 +95,16 @@ export function App() {
       location.hash = "#/account";
       return;
     }
-    setSession({ id: roundId(), game, terms: pickTerms(game, pool, size), levelBefore: level });
+    setSession({ id: roundId(), game, terms: pickTerms(game, pool, size) });
+  }
+
+  function startLevel(topic: string, level: StoryLevel) {
+    setSession({
+      id: roundId(),
+      game: level.game,
+      terms: shuffle(level.terms),
+      story: { topic, level: level.number },
+    });
   }
 
   async function finish(current: Session, answers: Answer[]) {
@@ -116,17 +140,28 @@ export function App() {
   } else if (session?.answers) {
     const score = session.answers.filter((a) => a.correct).length;
     const byId = new Map(terms.map((t) => [t.id, t]));
+    const { story } = session;
+    const levels = story && storyLevels(terms, story.topic, new Set(progress?.solved));
+    const played = levels?.[story!.level - 1];
+    const nextLevel = levels?.[story!.level];
     body = (
       <section className="card results">
-        <h2>{games[session.game].title}</h2>
+        <h2>{story ? `${story.topic}, level ${story.level}` : games[session.game].title}</h2>
         <p className="big">
           {score} / {session.answers.length}
         </p>
-        {progress?.user && session.saved && progress.level > session.levelBefore && (
-          <p className="level-up" role="status">
-            <Sparkles size={20} /> Level up! You reached level {progress.level} and unlocked{" "}
-            {terms.filter((t) => t.level > session.levelBefore && t.level <= progress.level).length}{" "}
-            new terms.
+        {session.saved && played && (
+          <p className={played.done ? "level-up" : ""} role="status">
+            {played.done ? (
+              <>
+                <Sparkles size={20} />
+                {nextLevel
+                  ? `Level ${played.number} complete! Level ${nextLevel.number} is open.`
+                  : `You finished ${story!.topic}!`}
+              </>
+            ) : (
+              `Almost! Get ${played.needed - played.solved} more ${played.needed - played.solved === 1 ? "term" : "terms"} right to pass.`
+            )}
           </p>
         )}
         <p className="muted" aria-live="polite">
@@ -152,15 +187,38 @@ export function App() {
         </ul>
         {guestLeft === 0 && <p>That was your last free round. Sign up to keep playing.</p>}
         <div className="row">
-          <button className="primary" onClick={() => start(session.game)}>
-            {guestLeft === 0 ? "Sign up" : "Play again"}
-          </button>
-          <button className="ghost" onClick={() => setSession(null)}>
-            Choose another game
-          </button>
+          {story && played ? (
+            <>
+              {session.saved && played.done && nextLevel && (
+                <button className="primary" onClick={() => startLevel(story.topic, nextLevel)}>
+                  Next level
+                </button>
+              )}
+              <button
+                className={played.done ? "ghost" : "primary"}
+                onClick={() => startLevel(story.topic, played)}
+              >
+                {played.done ? "Play again" : "Try again"}
+              </button>
+              <button className="ghost" onClick={() => setSession(null)}>
+                Back to the map
+              </button>
+            </>
+          ) : (
+            <>
+              <button className="primary" onClick={() => start(session.game)}>
+                {guestLeft === 0 ? "Sign up" : "Play again"}
+              </button>
+              <button className="ghost" onClick={() => setSession(null)}>
+                Choose another game
+              </button>
+            </>
+          )}
         </div>
       </section>
     );
+  } else if (screen === "story") {
+    body = <Story terms={terms} progress={progress} topic={land} onPlay={startLevel} />;
   } else if (screen === "dictionary") {
     body = <Dictionary terms={terms} topics={topics} unlocked={unlocked} />;
   } else if (screen === "account") {
@@ -188,13 +246,13 @@ export function App() {
   } else {
     body = (
       <section className="home">
-        {progress?.user && <LevelCard progress={progress} unlocked={unlocked.length} />}
         {guestLeft !== null && (
           <p className="guest-note">
             {guestLeft === 0
               ? "You have played all your free rounds. "
               : `You have ${guestLeft} free ${guestLeft === 1 ? "round" : "rounds"} left with ${unlocked.length} sample terms. `}
-            <a href="#/account">Sign up</a> to play all {terms.length} terms, level by level.
+            <a href="#/account">Sign up</a> to practice all {terms.length} terms and play story
+            mode.
           </p>
         )}
         <div className="settings">
@@ -232,7 +290,7 @@ export function App() {
               id === "listen" && !canSpeak
                 ? "Your browser can't play speech."
                 : !available
-                  ? "No unlocked terms for this topic yet."
+                  ? "This game has no terms for this topic."
                   : "";
             return (
               <button key={id} className="card game" disabled={!!blocked} onClick={() => start(id)}>
@@ -247,8 +305,9 @@ export function App() {
     );
   }
 
-  const tabs: [Screen, string, typeof House][] = [
-    ["home", "Games", House],
+  const tabs: [Screen, string, typeof MapIcon][] = [
+    ["practice", "Practice", Dumbbell],
+    ["story", "Story", MapIcon],
     ["dictionary", "Dictionary", BookOpen],
     ["progress", "Progress", ChartColumn],
   ];
@@ -260,22 +319,23 @@ export function App() {
           {tabs.map(([id, label, Icon]) => (
             <a
               key={id}
-              href={"#/" + (id === "home" ? "" : id)}
+              href={"#/" + (id === "practice" ? "" : id)}
               aria-current={screen === id && !session ? "page" : undefined}
               onClick={() => setSession(null)}
             >
               <Icon size={18} /> {label}
+              {id === "story" && <span className="beta">Beta</span>}
             </a>
           ))}
           <a
             href="#/account"
-            className="account-link"
+            className={progress?.user ? "account-link signed-in" : "account-link"}
             aria-current={screen === "account" && !session ? "page" : undefined}
             onClick={() => setSession(null)}
           >
             {progress?.user ? (
               <>
-                <UserRound size={18} /> {progress.user.username}
+                <UserRound size={18} /> <span>{progress.user.username}</span>
               </>
             ) : (
               <>

@@ -46,7 +46,7 @@ test("real PostgreSQL import, round transactions and learner isolation", async (
     assert.equal((await catalog(pool))[0].word, terms[0].word);
   });
 
-  // Level and account fields have their own tests below.
+  // Topic and account fields have their own tests below.
   const core = async (response: Response) => {
     const { games, practiced, review } = await response.json();
     return { games, practiced, review };
@@ -134,33 +134,33 @@ test("real PostgreSQL import, round transactions and learner isolation", async (
       body: JSON.stringify(body),
     });
 
-  await t.test("levels unlock after mastering 60% of the current level", async () => {
-    const guest = cookieOf(await fetch(url + "/progress"));
-    const level1 = terms.filter((term) => term.level === 1);
-    const needed = Math.ceil(level1.length * 0.6);
-    const play = (ids: number[], correct: boolean) =>
+  await t.test("topics count every answer and solved terms stay solved", async () => {
+    const guest = { cookie: cookieOf(await fetch(url + "/progress")) };
+    const [first, second] = terms.filter((term) => term.topic === "Algebra");
+    const other = terms.find((term) => term.topic === "Sets")!;
+    const play = (answers: [number, boolean][]) =>
       post(
         "/rounds",
-        { id: randomUUID(), game: "mcq", answers: ids.map((termId) => ({ termId, correct })) },
-        { cookie: guest },
+        {
+          id: randomUUID(),
+          game: "mcq",
+          answers: answers.map(([termId, correct]) => ({ termId, correct })),
+        },
+        guest,
       );
-    let state = await (
-      await play(
-        level1.slice(0, needed - 1).map((term) => term.id),
-        true,
-      )
-    ).json();
-    assert.equal(state.level, 1);
-    assert.deepEqual(state.next, {
-      level: 2,
-      mastered: needed - 1,
-      needed,
-      unlocks: terms.filter((term) => term.level === 2).length,
-    });
-    state = await (await play([level1[needed - 1].id], true)).json();
-    assert.equal(state.level, 2);
-    state = await (await play([level1[needed - 1].id], false)).json();
-    assert.equal(state.level, 1, "a newly missed term counts against mastery again");
+    await play([
+      [first.id, true],
+      [second.id, false],
+      [other.id, false],
+    ]);
+    const state = await (await play([[first.id, false]])).json();
+    const byTopic = (a: { topic: string }, b: { topic: string }) => a.topic.localeCompare(b.topic);
+    assert.deepEqual(state.topics.sort(byTopic), [
+      { topic: "Algebra", attempted: 3, correct: 1 },
+      { topic: "Sets", attempted: 1, correct: 0 },
+    ]);
+    assert.deepEqual(state.mastered, [], "the latest answer was wrong");
+    assert.deepEqual(state.solved, [first.id]);
   });
 
   await t.test("accounts keep guest progress, merge on login and end on logout", async () => {

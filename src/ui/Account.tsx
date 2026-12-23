@@ -22,8 +22,8 @@ export function Account({ progress, onChange }: Props) {
       <section className="card account">
         <h2>Signed in as {progress.user.username}</h2>
         <p className="muted">
-          Level {progress.level} · {progress.mastered.length} terms mastered. Your progress is saved
-          to your account, so you can continue on any device.
+          {progress.mastered.length} terms mastered. Your progress is saved to your account, so you
+          can continue on any device.
         </p>
         <button
           className="ghost"

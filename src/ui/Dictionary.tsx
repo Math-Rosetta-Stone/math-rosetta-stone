@@ -72,7 +72,7 @@ export function Dictionary({ terms, topics, unlocked }: Props) {
                   <strong>{term.word}</strong>
                   <span className="tag">{term.topic}</span>
                   <span className={playable.has(term.id) ? "tag" : "tag locked"}>
-                    {!playable.has(term.id) && <Lock size={12} />} Level {term.level}
+                    {!playable.has(term.id) && <Lock size={12} />} Difficulty {term.level}
                   </span>
                 </summary>
                 <div className="entry">

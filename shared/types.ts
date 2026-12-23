@@ -1,5 +1,3 @@
-import type { NextLevel } from "./levels.ts";
-
 export interface Translation {
   word?: string;
   definition?: string;
@@ -39,17 +37,23 @@ export interface GameStats {
   correct: number;
 }
 
+export interface TopicStats {
+  topic: string;
+  attempted: number;
+  correct: number;
+}
+
 export interface User {
   username: string;
 }
 
 export interface Progress {
   games: GameStats[];
+  topics: TopicStats[];
   practiced: number;
   review: number[];
-  mastered: number[];
-  level: number;
-  next: NextLevel | null;
+  mastered: number[]; // latest answer was right
+  solved: number[]; // answered right at least once
   user: User | null;
   guestRoundsLeft: number | null; // null when signed in
 }

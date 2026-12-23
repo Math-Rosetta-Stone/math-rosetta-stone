@@ -1,3 +1,5 @@
+import { lands } from "../src/story/lands.ts";
+import { maxLevels, storyLevels } from "../src/story/levels.ts";
 import { extract } from "../scripts/excel.ts";
 import { guestTermIds } from "../shared/guest.ts";
 import assert from "node:assert/strict";
@@ -11,6 +13,7 @@ import {
   isCorrect,
   options,
   pickTerms,
+  playable,
 } from "../src/round.ts";
 
 function term(id: number, word: string, extra: Partial<Term> = {}): Term {
@@ -120,5 +123,31 @@ test("the guest sample exists in the workbook, is illustrated and covers every t
   assert(sample.every((term) => term.image && term.level <= 5));
   for (const topic of new Set(terms.map((term) => term.topic))) {
     assert.equal(sample.filter((term) => term.topic === topic).length, 4, topic);
+  }
+});
+
+test("story levels cover every term once, fit the map and never lock again", async () => {
+  const { terms } = await extract();
+  const topics = new Set(terms.map((term) => term.topic));
+  assert.deepEqual(new Set(Object.keys(lands)), topics, "every topic has a land");
+  for (const topic of topics) {
+    const own = terms.filter((term) => term.topic === topic);
+    const fresh = storyLevels(terms, topic, new Set());
+    assert.equal(lands[topic].stops.length, maxLevels);
+    assert(fresh.length >= 3 && fresh.length <= maxLevels, topic);
+    assert.deepEqual(
+      fresh.flatMap((l) => l.terms.map((t) => t.id)).sort((a, b) => a - b),
+      own.map((t) => t.id).sort((a, b) => a - b),
+    );
+    assert.deepEqual(
+      fresh.map((l) => l.open),
+      fresh.map((_, i) => i === 0),
+    );
+    assert(fresh.every((l) => l.terms.every((t) => playable(l.game, t))));
+
+    const passed = new Set(fresh[0].terms.slice(0, fresh[0].needed).map((t) => t.id));
+    const after = storyLevels(terms, topic, passed);
+    assert(after[0].done && after[1].open && !after[2].open, topic);
+    assert(storyLevels(terms, topic, new Set(own.map((t) => t.id))).every((l) => l.done));
   }
 });
