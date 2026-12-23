@@ -1,0 +1,107 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import type { Term } from "../shared/types.ts";
+import {
+  blank,
+  grade,
+  hangmanLetters,
+  hideWord,
+  isCorrect,
+  options,
+  pickTerms,
+} from "../src/round.ts";
+
+function term(id: number, word: string, extra: Partial<Term> = {}): Term {
+  return {
+    id,
+    word,
+    topic: "Calculus",
+    level: 1,
+    definition: `Definition number ${id} explains ${word}.`,
+    example: null,
+    image: null,
+    thumbnail: null,
+    translations: {},
+    courses: [],
+    ...extra,
+  };
+}
+
+test("typed answers ignore case, accents, punctuation and part-of-speech notes", () => {
+  assert(isCorrect("Euler's number", "eulers  NUMBER"));
+  assert(isCorrect("Record (noun)", "record"));
+  assert(isCorrect("If/whether", "whether"));
+  assert(isCorrect("dérivée", "derivee"));
+  assert(!isCorrect("Record (noun)", "noun"));
+  assert(!isCorrect("slope", ""));
+  assert(!isCorrect("User I/O", "O"));
+});
+
+test("options never repeat a shown value and always include the answer", () => {
+  const pool = [
+    term(1, "origin"),
+    term(2, "origin", { topic: "Geometry" }),
+    term(3, "ratio"),
+    term(4, "slope"),
+    term(5, "limit"),
+  ];
+  for (let i = 0; i < 50; i++) {
+    const shown = options(pool[0], pool, (t) => t.word);
+    assert.equal(shown.length, 4);
+    assert(shown.includes(pool[0]));
+    assert.equal(new Set(shown.map((t) => t.word)).size, 4);
+  }
+  assert.equal(options(pool[0], pool.slice(0, 2), (t) => t.word).length, 1);
+});
+
+test("blanks skip math and short words", () => {
+  for (let i = 0; i < 50; i++) {
+    const result = blank("The slope $m=\\frac{rise}{run}$ of a line measures steepness.")!;
+    assert(["slope", "measures", "steepness"].includes(result.answer));
+    assert.equal(
+      result.before + result.answer + result.after,
+      "The slope $m=\\frac{rise}{run}$ of a line measures steepness.",
+    );
+  }
+  assert.equal(blank("$x$ is a set"), null);
+});
+
+test("rounds only use terms the game can show", () => {
+  const pool = [term(1, "slope", { image: "/terms/a.png" }), term(2, "limit"), term(3, "pi")];
+  assert.deepEqual(
+    pickTerms("logo", pool, 10).map((t) => t.id),
+    [1],
+  );
+  assert.equal(pickTerms("mcq", pool, 2).length, 2);
+  assert.deepEqual([...hangmanLetters("Euler's number")].join(""), "eulrsnmb");
+});
+
+test("definitions hide their own term outside math", () => {
+  assert.equal(
+    hideWord("The quotient is a result. Quotients of $quotient$ vary.", "quotient"),
+    "The _____ is a result. _____ of $quotient$ vary.",
+  );
+  assert.equal(
+    hideWord("A right  triangle has a right angle.", "Right triangle"),
+    "A _____ has a right angle.",
+  );
+  assert.equal(hideWord("Recording a record.", "Record (noun)"), "Recording a _____.");
+  assert.equal(hideWord("A set of sets.", "Set"), "A _____ of _____.");
+});
+
+test("typed answers allow typos and word families but not other terms", () => {
+  assert.equal(grade("Division", "division"), "exact");
+  assert.equal(grade("Division", "divide"), "close");
+  assert.equal(grade("Division", "divsion"), "close");
+  assert.equal(grade("parabola", "parabloa"), "close");
+  assert.equal(grade("Right triangle", "right triangles"), "close");
+  assert.equal(grade("slope", "slop"), "close");
+  assert.equal(grade("sine", "sin"), "wrong");
+  assert.equal(grade("maximum", "minimum"), "wrong");
+  assert.equal(grade("concave function", "convex function"), "wrong");
+  assert.equal(grade("Division", "multiplication"), "wrong");
+  assert.equal(grade("ellipsoid", "ellipse", ["ellipse", "ellipsoid"]), "wrong");
+  assert.equal(grade("ellipsoid", "elipse", ["ellipse"]), "wrong");
+  assert.equal(grade("ellipsoid", "ellipsiod", ["ellipse"]), "close");
+  assert.equal(grade("origin", "origin", ["origin"]), "exact");
+});

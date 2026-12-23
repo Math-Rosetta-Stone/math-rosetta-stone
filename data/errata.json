@@ -1,0 +1,914 @@
+{
+  "1": {
+    "english definition": [
+      "A measure of how a function changes as its input changes, represented as $f′(x)$ or $\\frac{df}{dx}$",
+      "A function’s instantaneous rate of change with respect to its input, written $f'(x)$ or $\\frac{df}{dx}$."
+    ]
+  },
+  "2": {
+    "english definition": [
+      "A measure, often represented by m, of the steepness of a line; or the ratio that compares the vertical and horizontal distances (called the rise and run) between two points: $m=\\frac{\\text{rise}}{\\text{run}}= \\frac{\\Delta Y}{\\Delta X}",
+      "A measure of the steepness of a nonvertical line, given by the ratio of rise to run, $m=\\frac{\\Delta y}{\\Delta x}$."
+    ]
+  },
+  "3": {
+    "english terms": [
+      "domain (function)",
+      "Domain"
+    ]
+  },
+  "4": {
+    "english terms": [
+      "range (function)",
+      "Range"
+    ],
+    "english definition": [
+      "The set of all possible output values of a function, given the domain.",
+      "The set of all outputs that a function takes over its domain."
+    ]
+  },
+  "5": {
+    "english terms": [
+      "image (function)",
+      "Image of a function"
+    ],
+    "english definition": [
+      "The image of a function is the set of all possible output values that the function can produce.",
+      "The set of values a function produces when its inputs are drawn from a specified subset of its domain."
+    ],
+    "example": [
+      "the range of languages that can be spoken are all languages, the image are the languages one speak",
+      "For $f(x)=x^2$, the image of the set $\\{-2,1,3\\}$ is $\\{1,4,9\\}$."
+    ]
+  },
+  "8": {
+    "english terms": [
+      "X-axis (abscissa)",
+      "x-axis"
+    ]
+  },
+  "9": {
+    "english terms": [
+      "Y-axis (Ordonate)",
+      "y-axis"
+    ]
+  },
+  "10": {
+    "english definition": [
+      "A formula for determining the roots of a quadratic equation of the form ; the quadratic formula is written using he coefficients and the constant in the equation: $x=\\frac{-b\\pmsqrt(b^2 - 4ac)}{2a}$",
+      "A rule for solving $ax^2+bx+c=0$ when $a\\ne0$. The solutions are $x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}$."
+    ]
+  },
+  "11": {
+    "english terms": [
+      "tangent (line)",
+      "Tangent line"
+    ],
+    "english definition": [
+      "A line that touches a curve at a single point $(x,y)$ with the same slope as the curve at $(x,y)$.",
+      "A line through a point on a smooth curve that has the same direction as the curve at that point."
+    ],
+    "example": [
+      "If you draw a straight line that touches a curve at one and only one point, that's a tangent line.",
+      "At $x=1$, the tangent line to $y=x^2$ has slope 2."
+    ]
+  },
+  "12": {
+    "english terms": [
+      "secant(line)",
+      "Secant line"
+    ]
+  },
+  "13": {
+    "english terms": [
+      "Composition (of functions)",
+      "Composition of functions"
+    ],
+    "english definition": [
+      "The operation of applying one function to the results of another, denoted as $f(g(x))(f \\circ g)(x) = f(g(x))$, where $g$ is applied first and then $f$ to the result of $g$.",
+      "The operation of applying one function to the result of another, written $(f\\circ g)(x)=f(g(x))$."
+    ]
+  },
+  "14": {
+    "english terms": [
+      "module / abs value",
+      "Absolute value"
+    ],
+    "english definition": [
+      "0",
+      "The distance of a real number from zero on the number line, written $|x|$."
+    ],
+    "example": [
+      "the abs value of $-5$ is $|-5|=5$",
+      "The absolute value of $-5$ is $|-5|=5$."
+    ]
+  },
+  "15": {
+    "example": [
+      "the point $(x,y,z) = (3,4,2)$, represents a point in a 3D plane",
+      "A point in three-dimensional space can have coordinates $(3,4,2)$."
+    ]
+  },
+  "16": {
+    "example": [
+      "https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.siyavula.com%2Fread%2Fza%2Fmathematics%2Fgrade-8%2Fgraphs%2F23-graphs-05&psig=AOvVaw0d9rr6kQjI3q-uJVt3jWG6&ust=1719797107496000&source=images&cd=vfe&opi=89978449&ved=0CBEQjRxqFwoTCKDSxtOVgocDFQAAAAAdAAAAABAK",
+      "The point $(3,2)$ lies three units right and two units up from the origin on the Cartesian plane."
+    ]
+  },
+  "19": {
+    "english terms": [
+      "Closeed interval",
+      "Closed interval"
+    ],
+    "english definition": [
+      "0",
+      "An interval that includes both of its endpoints, written $[a,b]$."
+    ],
+    "example": [
+      "If you have a closed interval from 1 to 5, you can pick any number like 1, 2, 3, 4, or 5.",
+      "The closed interval $[1,5]$ includes 1, 5 and every real number between them."
+    ]
+  },
+  "26": {
+    "english definition": [
+      "A non-Euclidean geometry in which there are no parallel lines. This geometry is usually thought of as taking place on the surface of a sphere. The \"lines\" are great circles, and the \"points\" are pairs of diametrically opposed points. As a result, all \"lines\" intersect.",
+      "A bowl-shaped surface whose cross sections parallel to its base are ellipses and whose vertical cross sections through its axis are parabolas."
+    ],
+    "mini link": [
+      "1inhyperbola_julius.png",
+      "1inellipticparaboloid_julius.png"
+    ]
+  },
+  "27": {
+    "english definition": [
+      "A conic section that can be thought of as an inside-out ellipse. Formally, a hyperbola can be defined as follows: For two given points, the foci, a hyperbola is the locus of points such that the difference between the distances to each focus is constant.",
+      "A curve whose points have a constant positive absolute difference in distance from two fixed points called foci."
+    ]
+  },
+  "28": {
+    "english definition": [
+      "Ellipse A conic section which is essentially a stretched circle. Formally, an ellipse can be defined as follows: For two given points, the foci, an ellipse is the locus of points such that the sum of the distance to each focus is constant. The standard form for the equation of an ellipse is given below.",
+      "A closed curve whose points have a constant sum of distances to two fixed points called foci."
+    ],
+    "example": [
+      "The Earth revolves around the Sun, following the path of an elipse.",
+      "Earth follows an ellipse around the Sun."
+    ]
+  },
+  "29": {
+    "english definition": [
+      "vertex (plural vertices): The point of intersection of a parabola and its axis of symmetry",
+      "The point where a parabola meets its axis of symmetry."
+    ],
+    "example": [
+      "When you drop a marble in a perfectly round bowl, let it stop, and took its cross-section, the marble is situated just above the vertex of the bowl cross section.",
+      "The vertex of the parabola $y=(x-2)^2+1$ is $(2,1)$."
+    ]
+  },
+  "32": {
+    "english definition": [
+      "0",
+      "A change from a smaller value to a larger value."
+    ]
+  },
+  "33": {
+    "english definition": [
+      "0",
+      "A change from a larger value to a smaller value."
+    ]
+  },
+  "35": {
+    "english terms": [
+      "Geometric (Sequence)",
+      "Geometric sequence"
+    ],
+    "english definition": [
+      "geometric sequence: A sequence that has the same ratio, the common ratio, between any pair of consecutive terms geometric series: The sum of the terms of a geometric sequence.",
+      "A sequence in which each term after the first is obtained by multiplying the previous term by the same constant."
+    ]
+  },
+  "36": {
+    "english terms": [
+      "Arithmetic (Sequence)",
+      "Arithmetic sequence"
+    ],
+    "english definition": [
+      "arithmetic sequence: A sequence that has the same difference, the common difference, between any pair of consecutive terms arithmetic series: The sum of the terms of an arithmetic sequence",
+      "A sequence in which each term after the first is obtained by adding the same constant to the previous term."
+    ]
+  },
+  "42": {
+    "english definition": [
+      "A line that the graph of a relation or function gets closer and closer to, but never meets, on some part of its domain",
+      "A line that a graph approaches as an input or output tends toward infinity."
+    ],
+    "example": [
+      "Imagine making two magnets with like poles facing each other. No matter how hard you push them into each other, they will never touch.",
+      "The line $y=0$ is a horizontal asymptote of $y=1/x$."
+    ]
+  },
+  "43": {
+    "english terms": [
+      "even/odd functions",
+      "Even and odd functions"
+    ],
+    "english definition": [
+      "A function with a graph that is symmetric with respect to the y-axis. A function is even if and only if $f(–x) = f(x)$. A function with a graph that is symmetric with respect to the origin. A function is odd if and only if $f(–x) = –f(x)$.",
+      "Two kinds of symmetry. One satisfies $f(-x)=f(x)$, and the other satisfies $f(-x)=-f(x)$."
+    ],
+    "example": [
+      "$f(x) = x^2$ is an even function $f(x) = x^3$ is an odd function",
+      "The function $f(x)=x^2$ is even, and $g(x)=x^3$ is odd."
+    ]
+  },
+  "44": {
+    "english terms": [
+      "eulers number",
+      "Euler's number"
+    ]
+  },
+  "48": {
+    "english definition": [
+      "A curve that bends inward like a bowl",
+      "A function whose graph lies on or above each line segment joining two points on the graph."
+    ],
+    "example": [
+      "If you draw the graph of $y=−x ^2$ , it looks like an upside-down bowl.",
+      "The graph of the concave function $y=-x^2$ looks like an upside-down bowl."
+    ]
+  },
+  "49": {
+    "english terms": [
+      "exponential",
+      "Exponential function"
+    ],
+    "english definition": [
+      "0",
+      "A function of the form $f(x)=a^x$, where the base $a$ is positive and different from 1."
+    ],
+    "example": [
+      "Spreading a rumor from a source is similar to exponential growth.",
+      "The exponential function $f(x)=2^x$ doubles whenever $x$ increases by 1."
+    ]
+  },
+  "50": {
+    "english definition": [
+      "A curve that bends outward like a hill",
+      "A function whose graph lies on or below each line segment joining two points on the graph."
+    ],
+    "example": [
+      "If you draw the graph of $y=x ^2$, it looks like a right-side-up bowl.",
+      "The graph of the convex function $y=x^2$ looks like a right-side-up bowl."
+    ],
+    "mini link": [
+      "convexfunction_julius.png",
+      "1inconvexfunction.png"
+    ],
+    "regular link": [
+      "",
+      "convexfunction_julius.png"
+    ]
+  },
+  "51": {
+    "english definition": [
+      "A function that can be written as a polynomial divided by a polynomial.",
+      "A function with a variable inside a root, such as $f(x)=\\sqrt{x}$."
+    ],
+    "example": [
+      "If you have the function$ $f(x)=SQRT(x)$,you take the square root of to find $f(x)$.",
+      "The radical function $f(x)=\\sqrt{x}$ gives $f(9)=3$."
+    ]
+  },
+  "53": {
+    "english definition": [
+      "0",
+      "Describes a function whose limit at each point in its domain equals its value there, with no breaks in the graph over an interval."
+    ],
+    "example": [
+      "Time seems to never end, it is continuous.",
+      "The function $f(x)=x^2$ is continuous on the real line."
+    ]
+  },
+  "54": {
+    "english definition": [
+      "A linear function is a function that can be represented by a linear equation of the form: $f(x)=mx+b$ where $m$ is the slope and $b$ is the y-intercept. The graph of a linear function is a straight line.",
+      "A function of the form $f(x)=mx+b$ with a straight-line graph, slope $m$ and y-intercept $b$."
+    ]
+  },
+  "56": {
+    "english terms": [
+      "Addiiton",
+      "Addition"
+    ]
+  },
+  "59": {
+    "english definition": [
+      "Division is splitting into equal parts or groups. The division of two numbers is the process of determining how many times one number is contained within another. The symbol for division is $\\div$ or $/diagup$.",
+      "The operation of splitting a quantity into equal groups, written using $\\div$ or a fraction bar."
+    ]
+  },
+  "60": {
+    "english definition": [
+      "Operation of taking one quantity to the power of another/ The operation of raising one number (the base) to the power of another (the exponent).",
+      "The operation of raising a number called the base to a power."
+    ]
+  },
+  "61": {
+    "english definition": [
+      "The logarithm log$_bx$ for a base $b$ and a number $x$ is defined to be the inverse function of taking $b$ to the power x, i.e., $b^x$.",
+      "The power to which a base must be raised to produce a given number. If $b^y=x$, then $\\log_b x=y$."
+    ]
+  },
+  "64": {
+    "english definition": [
+      "Denominator: The part of a fraction that tells how many equal parts are in one whole. The denominator is the bottom number in a fraction.",
+      "The bottom number in a fraction. It tells how many equal parts make up one whole."
+    ]
+  },
+  "66": {
+    "english definition": [
+      "For a function: The reverse of the original function; undoes what the original function has done For a number, the inverse is another number that when multiplied together gives 1, called the multiplicative inverse or reciprocal.",
+      "An operation that undoes the effect of another operation."
+    ]
+  },
+  "67": {
+    "example": [
+      "If you have 20 divided by 4, the divident is 20.",
+      "In $20\\div4=5$, the dividend is 20."
+    ]
+  },
+  "75": {
+    "english definition": [
+      "Division notation involves writing the division of one number by another. It can be represented using the division symbol ($\\div$), a slash ($/diagup$), or a fraction bar ($\\frac{}{}$).",
+      "Ways of writing one quantity divided by another using a division symbol, a slash or a fraction bar."
+    ]
+  },
+  "76": {
+    "mini link": [
+      "1insum_julius.png",
+      "1insumnotation_julius.png"
+    ]
+  },
+  "77": {
+    "example": [
+      "$\\prod_{i=1} ^ 5 i = 1\\times 2\\times 3\\times 4times 5$",
+      "$\\prod_{i=1}^{5} i=1\\times2\\times3\\times4\\times5=120$."
+    ]
+  },
+  "83": {
+    "example": [
+      "The length of the hypothenuse of the right triangle with its smaller sides with length 12 and 5 is 13",
+      "In a right triangle with legs of lengths 5 and 12, the hypotenuse has length 13."
+    ]
+  },
+  "84": {
+    "english terms": [
+      "rectangle triangle (right triangle)",
+      "Right triangle"
+    ],
+    "example": [
+      "If a ladder is leaning against a wall while touching the floor, it forms a right triangle with the ladder being the hypothenuse and the floor and wall its legs",
+      "A ladder leaning against a vertical wall forms a right triangle with the floor and wall."
+    ]
+  },
+  "85": {
+    "english terms": [
+      "Trigonometric Identities (Trig Ids)",
+      "Trigonometric identities"
+    ],
+    "english definition": [
+      "In trigonometry, trigonometric identities are equalities that involve trigonometric functions and are true for every value of the occurring variables for which both sides of the equality are defined.Geometrically, these are identities involving certain functions of one or more angles.",
+      "Equalities involving trigonometric functions that hold for every input where both sides are defined."
+    ]
+  },
+  "86": {
+    "english definition": [
+      "The relationship, for any triangle, involving the cosine of one of the angles and the lengths of the three sides; used to determine unknown sides and angles in triangles. If a triangle has sides $a$, $b$, and $c$, and if the angle $\\theta$ is opposite to the side a, then $a^2=b^2+c^2-2bccos\\theta$",
+      "A relation between the three sides of a triangle and the angle $A$ opposite side $a$, given by $a^2=b^2+c^2-2bc\\cos A$."
+    ]
+  },
+  "87": {
+    "english definition": [
+      "The relationships, for any triangle, involving the sines of two of the angles and the lengths of the opposite sides; used to determine unknown sides and angles in triangles. If a triangle has sides $a$, $b$, and $c$, and if the angles opposite each side are $\\alpha$, $\\beta$, and $\\gamma$, respectively, then $\\frac{a}{sin\\alpha}=\\frac{b}{sin\\beta}= \\frac{c}{sin\\gamma}$.",
+      "In any triangle, each side divided by the sine of its opposite angle gives the same ratio, $\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}$."
+    ]
+  },
+  "88": {
+    "example": [
+      "$180º = \\pi$ rad",
+      "An angle of $\\pi$ radians equals $180^\\circ$."
+    ]
+  },
+  "95": {
+    "english definition": [
+      "In geometry, adjacent angles are defined as angles that have a common arm and a common vertex, forming a pair of angles. These angles are often found in various geometric shapes and configurations, such as in polygons where each interior angle is adjacent to two others.",
+      "Two angles that share a vertex and a side, with no overlap between their interiors."
+    ],
+    "example": [
+      "Any two angles in a triangle are adjacent angles",
+      "A ray inside a right angle divides it into two adjacent angles."
+    ]
+  },
+  "96": {
+    "english definition": [
+      "perpendicular bisector: A line that bisects a line segment and is perpendicular to the line segment perpendicular lines: Lines that are in the same plane and intersect at an angle",
+      "Describes two lines that meet at a right angle."
+    ],
+    "example": [
+      "A cross is an example of objects intersecting each other forming a perpendicular angle",
+      "Two edges meeting at a corner of a square are perpendicular."
+    ]
+  },
+  "97": {
+    "english definition": [
+      "radius (plural radii): A line segment that goes from the centre of a circle to its circumference, or the length of thisline segment",
+      "A line segment from the centre of a circle to a point on its circumference, or the length of that segment."
+    ]
+  },
+  "107": {
+    "english terms": [
+      "Parallel (lines)",
+      "Parallel lines"
+    ]
+  },
+  "108": {
+    "english terms": [
+      "Orthogonal (lines)",
+      "Orthogonal lines"
+    ]
+  },
+  "114": {
+    "english definition": [
+      "0",
+      "The point at the same distance from every point on a circle."
+    ]
+  },
+  "116": {
+    "english definition": [
+      "An angle is a geometric figure formed by two sides that share a common endpoints (vertex). It is a measure of the rotation and is typically measured in degrees or radians.",
+      "A figure formed by two rays with a shared endpoint called the vertex."
+    ]
+  },
+  "122": {
+    "english terms": [
+      "rectangle triangle (right triangle)",
+      "Right triangle"
+    ],
+    "example": [
+      "A ladder against the wall forms a right triangle with the ground.",
+      "A triangle with sides of lengths 3, 4 and 5 is a right triangle."
+    ]
+  },
+  "123": {
+    "english terms": [
+      "rhombus/diamond",
+      "Rhombus"
+    ]
+  },
+  "127": {
+    "english definition": [
+      "For any triangle, the sum of the lengths of any two sides must be greater than or equal to the length of the remaining side.",
+      "In a triangle, the sum of the lengths of any two sides is greater than the length of the remaining side."
+    ]
+  },
+  "129": {
+    "english terms": [
+      "area of circle",
+      "Area of a circle"
+    ],
+    "english definition": [
+      "The amount of surface a circle covers. The formula to calculate the area of a circle is:$A=\\pir^2$",
+      "The amount of surface enclosed by a circle of radius $r$, calculated as $A=\\pi r^2$."
+    ]
+  },
+  "130": {
+    "example": [
+      "A semi-circle is the arc of a circle given by the angle $180º=\\pi rad L = $",
+      "A semicircular arc spans an angle of $180^\\circ$, or $\\pi$ radians."
+    ]
+  },
+  "135": {
+    "english terms": [
+      "scalar/vector",
+      "Scalar and vector"
+    ]
+  },
+  "136": {
+    "english definition": [
+      "Discriminant of a Quadratic: The number $D = b^2 – 4ac$ determined from the coefficients of the equation $ax^2 + bx + c = 0$. The discriminant reveals what type of roots the equation has. Note: $b^2 – 4ac$ comes from the quadratic formula.",
+      "The quantity $b^2-4ac$ whose sign determines the number of distinct real roots of a quadratic equation."
+    ]
+  },
+  "139": {
+    "english definition": [
+      "The factor by which a variable is multiplied; for example, in the term , the coefficient is 5.",
+      "A factor multiplying a variable in a term. In $5x$ this factor is 5."
+    ],
+    "example": [
+      "For 4 apples, 4 is the coefficient of apples.",
+      "In the term $4x^2$, the coefficient is 4."
+    ]
+  },
+  "140": {
+    "english terms": [
+      "system of eqns(equations)",
+      "System of equations"
+    ],
+    "english definition": [
+      "Systems of equations are sets of equations where the solution is the intersecting point(s) between the equations.",
+      "Two or more equations considered together. A solution must satisfy all of them."
+    ],
+    "example": [
+      "$\\begin{align*} \\begin{cases} 2x+y &= 4\\\\ x+y&= 3\\\\ \\end{cases} \\end{align*}$ has one solution. $(x,y)=(1,2)$",
+      "The system of equations $2x+y=4$ and $x+y=3$ has the solution $(1,2)$."
+    ]
+  },
+  "142": {
+    "english definition": [
+      "A matrix is a two-dimensional data representation consisting of a rectangular array or column of values, symbols, or expressions organized into rows and columns. In mathematics, a matrix is typically a rectangular collection of elements",
+      "A rectangular arrangement of numbers, symbols or expressions in rows and columns."
+    ],
+    "example": [
+      "$\\begin{align*} = \\left[\\begin{array}{cc} 1 & 2\\\\ 3 & 4 \\end{array}\\right] \\end{align*}$ Is a $2\\times2$ matrix",
+      "$\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}$ is a $2\\times 2$ matrix."
+    ]
+  },
+  "143": {
+    "english definition": [
+      "A mathematical expression is a combination of numbers, variables, and operators (such as $+, -, \\times,$ and $\\diagup$v) that represents a value. Unlike an equation, an expression does not contain an equality sign.",
+      "A combination of numbers, variables and operations that represents a value, such as $2x+3$."
+    ]
+  },
+  "144": {
+    "english terms": [
+      "factor/factorize",
+      "Factor"
+    ]
+  },
+  "151": {
+    "english definition": [
+      "In mathematics and logic, the symbol \"$\\therefores$\" signifies that the statement following it is a logical consequence or result of the statements preceding it.",
+      "A word or symbol ($\\therefore$) that introduces a logical conclusion."
+    ],
+    "example": [
+      "A gorup of students studied really hard for his exam, therefore they got good marks.",
+      "Every square has four sides. This figure is a square. Therefore it has four sides."
+    ]
+  },
+  "152": {
+    "english terms": [
+      "asumption",
+      "Assumption"
+    ],
+    "example": [
+      "Assume it is raining, than plants are getting watered naturally.",
+      "The proof starts with the assumption that $n$ is even."
+    ]
+  },
+  "156": {
+    "english terms": [
+      "vaculously true",
+      "Vacuously true"
+    ],
+    "english definition": [
+      "A vacuous truth is a statement that is true because it doesn't apply to anything.",
+      "Describes an implication that holds because its premise is false, or a universal statement over an empty set."
+    ],
+    "example": [
+      "The statement \"If $1 = 0$, $8 = 9$\" is vaculously true.",
+      "The statement “If $1=0$, then $8=9$” is vacuously true."
+    ]
+  },
+  "158": {
+    "example": [
+      "\"There exists a number $x$ such that$ x > 2$\" uses an existential quantifier.",
+      "The existential quantifier in $\\exists x\\in\\mathbb R,\\ x>2$ means that at least one such number exists."
+    ]
+  },
+  "159": {
+    "english terms": [
+      "global quantifier",
+      "Universal quantifier"
+    ],
+    "english definition": [
+      "A quantifier that applies to all elements in a specified domain. The most common global quantifier is the universal quantifier ($\\forall$), which denotes that a statement is true for all elements in the domain.",
+      "The logical symbol $\\forall$, indicating that a statement holds for every element of a domain."
+    ],
+    "example": [
+      "$\\forallx>0$ means \"for every number $x$ that is greater than $0$\".",
+      "The universal quantifier in $\\forall x\\in\\mathbb R,\\ x^2\\ge 0$ means the statement holds for every real number."
+    ]
+  },
+  "160": {
+    "english definition": [
+      "0",
+      "A statement of the form “if $P$, then $Q$”, written $P\\implies Q$."
+    ]
+  },
+  "161": {
+    "english definition": [
+      "0",
+      "Describes a condition whose truth guarantees the truth of a conclusion."
+    ]
+  },
+  "164": {
+    "example": [
+      "For each number in ${1, 2, 3}, add $1 to get ${2, 3, 4}.",
+      "For each number in $\\{1,2,3\\}$, add 1 to get $\\{2,3,4\\}$."
+    ]
+  },
+  "172": {
+    "english terms": [
+      "Choose, select",
+      "Choose"
+    ]
+  },
+  "176": {
+    "english terms": [
+      "Sentense",
+      "Sentence"
+    ]
+  },
+  "181": {
+    "english definition": [
+      "if every element of set $A$ is also an element of set $B$, then $A$ is said to be contained in $B$, or equivalently, $A is a subset of $B. This is denoted as $A\\subsetB$.",
+      "Describes a set whose elements all belong to another set. For two sets $A$ and $B$, this relation is written $A\\subseteq B$."
+    ]
+  },
+  "183": {
+    "english terms": [
+      "Union (of sets)",
+      "Union"
+    ],
+    "english definition": [
+      "the union of sets is an operation that combines all elements from the sets involved. If $A$ and $B$ are sets, the union, denoted by $A\\bigcupB$, is the set containing all elements that are in $A$, $B$, or both.",
+      "The set of all elements belonging to either set or to both, written $A\\cup B$."
+    ]
+  },
+  "184": {
+    "english terms": [
+      "Intersection (of sets)",
+      "Intersection"
+    ],
+    "english definition": [
+      "the intersection of two sets is the set containing all elements that are common to both sets. The symbol for intersection is $\\bigcap$.",
+      "The set of elements common to both sets, written $A\\cap B$."
+    ],
+    "example": [
+      "The intersection of ${1, 2, 3}$ and ${2, 3, 4}$ is ${2, 3}$, the elements common to both sets.",
+      "The intersection of $\\{1,2,3\\}$ and $\\{2,3,4\\}$ is $\\{2,3\\}$."
+    ]
+  },
+  "185": {
+    "english terms": [
+      "Complement (of sets)",
+      "Complement"
+    ]
+  },
+  "186": {
+    "english terms": [
+      "(In)finite",
+      "Finite and infinite sets"
+    ]
+  },
+  "187": {
+    "english terms": [
+      "venn's diagram",
+      "Venn diagram"
+    ],
+    "example": [
+      "A Venn's diagram uses two overlapping circles to show the relationship between the sets $/{A/}$ and $/{B/}$, including their union and intersection.",
+      "A Venn diagram can show two sets $A$ and $B$ as overlapping circles."
+    ]
+  },
+  "188": {
+    "english definition": [
+      "An ordered pair refers to a pair of elements where the order in which the elements are listed matters. Formally, if we have two elements $a$ and $b$, the ordered pair $(a,b)$ is different from $(b,a) unless $a=b$.",
+      "Pairs of elements whose positions matter. For example, $(a,b)$ and $(b,a)$ are different unless $a=b$."
+    ]
+  },
+  "189": {
+    "english terms": [
+      "dijoint",
+      "Disjoint"
+    ],
+    "english definition": [
+      "0",
+      "Describes sets that have no elements in common. Their intersection is empty."
+    ],
+    "example": [
+      "The sets $/{1, 2/}$ and $/{3, 4/}$ are disjoint because they have no overlapping elements.",
+      "The sets $\\{1,2\\}$ and $\\{3,4\\}$ are disjoint."
+    ]
+  },
+  "190": {
+    "english definition": [
+      "0",
+      "Describes events that cannot occur together in the same trial."
+    ]
+  },
+  "193": {
+    "english definition": [
+      "Any integer (never a fraction) that can be divided exactly by 2. The last digit is 0, 2, 4, 6 or 8",
+      "An integer that leaves a remainder of 1 when divided by 2."
+    ]
+  },
+  "194": {
+    "english definition": [
+      "If a number can be written as some other number squared it is positive",
+      "Describes a real number greater than zero."
+    ]
+  },
+  "195": {
+    "english definition": [
+      "If a number cannot be written as some other number squared is negative",
+      "Describes a real number less than zero."
+    ]
+  },
+  "197": {
+    "english definition": [
+      "Numbers with only two factors: one and the number itself",
+      "Whole numbers greater than 1 whose only positive divisors are 1 and themselves."
+    ]
+  },
+  "199": {
+    "english definition": [
+      "0",
+      "To find the size or amount of a quantity by comparing it with a standard unit."
+    ],
+    "example": [
+      "",
+      "Use a ruler to measure the length of a pencil in centimetres."
+    ]
+  },
+  "203": {
+    "english definition": [
+      "mean: the sum of a set of numbers divided by the number of numbers in the set. It means the average of a group of numbers.",
+      "The sum of all the values in a dataset divided by the number of values."
+    ]
+  },
+  "209": {
+    "english definition": [
+      "Hypothesis testing is a form of statistical inference that uses data from a sample to draw conclusions about a population parameter or a population probability distribution.",
+      "A procedure that uses sample data to assess the evidence against a proposed claim about a population."
+    ]
+  },
+  "210": {
+    "english definition": [
+      "A sample is a representative subgroup or subset of the population",
+      "A subset of a population selected for a study."
+    ]
+  },
+  "214": {
+    "english definition": [
+      "expected value, in general, the value that is most likely the result of the next repeated trial of a statistical experiment.",
+      "The long-run average of a random variable. For finitely many outcomes, sum each value multiplied by its probability."
+    ]
+  },
+  "215": {
+    "english definition": [
+      "Outcomes or events that occur without a predictable pattern or bias.",
+      "Describes a process whose individual outcomes are uncertain, even when their probabilities are known."
+    ]
+  },
+  "219": {
+    "english terms": [
+      "discriptive",
+      "Descriptive statistics"
+    ]
+  },
+  "233": {
+    "example": [
+      "function, is modular programming.",
+      "“For each item in the list, add its price to the total” is pseudocode."
+    ]
+  },
+  "234": {
+    "example": [
+      "The number 2 multiply 5 is an iterative process of adding 2 five times.",
+      "Adding 2 five times to compute $2\\times 5$ is an iterative process."
+    ]
+  },
+  "238": {
+    "english definition": [
+      "Do an task again.",
+      "To do a task again."
+    ]
+  },
+  "241": {
+    "english definition": [
+      "Giving back a object.",
+      "To finish a function and send a result back to its caller."
+    ]
+  },
+  "246": {
+    "mini link": [
+      "",
+      "1inreload_julius.png"
+    ]
+  },
+  "247": {
+    "english terms": [
+      "Execute (Not deadly)",
+      "Execute"
+    ]
+  },
+  "261": {
+    "english definition": [
+      "The place where you store information to use later. You might you your brain or a notebook. Computers have specific hardware to store memory.",
+      "Storage a computer uses to hold data and instructions while a program runs."
+    ]
+  },
+  "262": {
+    "mini link": [
+      "",
+      "1inspace_julius.png"
+    ],
+    "regular link": [
+      "",
+      "space_julius.png"
+    ]
+  },
+  "266": {
+    "english definition": [
+      "Shared repositories of books, online resources or articles that can be used by others.",
+      "A collection of reusable code that programs can call to perform common tasks."
+    ],
+    "example": [
+      "The math library in Python provides functions like sqrt.",
+      "A math library can provide functions for calculating square roots and logarithms."
+    ]
+  },
+  "270": {
+    "english definition": [
+      "To form (characters, symbols, etc.) on a surface with an instrument (such as a pen)",
+      "To send data to a destination such as a file, a database or a device."
+    ],
+    "example": [
+      "Saving text to a file using open(\"file.txt\", \"w\") writes data.",
+      "A program can write its results to a text file."
+    ]
+  },
+  "272": {
+    "english terms": [
+      "Record (rEcord)",
+      "Record (noun)"
+    ]
+  },
+  "273": {
+    "english terms": [
+      "Record (recOrd)",
+      "Record (verb)"
+    ],
+    "english definition": [
+      "A collection of related data items stored together, like a single entry in a database.",
+      "To capture and store information so it can be used later."
+    ],
+    "example": [
+      "Recording a user's actions for analysis is tracking data.",
+      "A weather station can record the temperature every hour."
+    ]
+  },
+  "274": {
+    "mini link": [
+      "",
+      "1incheck_julius.png"
+    ],
+    "regular link": [
+      "",
+      "check_julius.png"
+    ]
+  },
+  "276": {
+    "mini link": [
+      "",
+      "1indecide_julius.png"
+    ],
+    "regular link": [
+      "",
+      "decide_julius.png"
+    ]
+  },
+  "280": {
+    "english definition": [
+      "0",
+      "Words used to express a condition that a program tests before choosing what to do."
+    ]
+  },
+  "285": {
+    "english terms": [
+      "Csv",
+      "CSV"
+    ]
+  },
+  "296": {
+    "english definition": [
+      "A technique where a function is repeately applied.",
+      "One pass through a repeated sequence of steps in an algorithm."
+    ],
+    "example": [
+      "Repeating actions using a for loop is iteration.",
+      "Each iteration of a loop adds one more number to the total."
+    ]
+  }
+}

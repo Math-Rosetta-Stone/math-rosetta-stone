@@ -1,0 +1,54 @@
+import type { NextLevel } from "./levels.ts";
+
+export interface Translation {
+  word?: string;
+  definition?: string;
+}
+
+export interface Term {
+  id: number;
+  topic: string;
+  level: number;
+  word: string;
+  definition: string;
+  example: string | null;
+  image: string | null;
+  thumbnail: string | null;
+  translations: Record<string, Translation>;
+  courses: string[];
+}
+
+export const gameIds = ["mcq", "matching", "fib", "logo", "listen", "hangman"] as const;
+export type Game = (typeof gameIds)[number];
+
+export interface Answer {
+  termId: number;
+  correct: boolean;
+}
+
+export interface Round {
+  id: string;
+  game: Game;
+  answers: Answer[];
+}
+
+export interface GameStats {
+  game: Game;
+  rounds: number;
+  attempted: number;
+  correct: number;
+}
+
+export interface User {
+  username: string;
+}
+
+export interface Progress {
+  games: GameStats[];
+  practiced: number;
+  review: number[];
+  mastered: number[];
+  level: number;
+  next: NextLevel | null;
+  user: User | null;
+}
